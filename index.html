@@ -223,10 +223,10 @@ dialog::backdrop{background:rgba(10,30,24,.72)}
 const $=i=>document.getElementById(i), T=s=>{const[a,b]=s.split(':');return a*60+ +b}, H=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'), r5=m=>Math.round(m/5)*5;
 
 /* Looppaden, afgelezen van de parkplattegrond (1800 x 1800, 0,483 m per punt) */
-const N={E:[960,1560],h:[1060,1440],k:[1170,1430],t:[1190,1560],P:[1180,1640],l1:[1170,1360],l2:[1290,1280],l3:[1395,1215],F:[1480,1320],fs:[1500,1560],s1:[1380,1590],M:[1340,1120],m1:[1395,1080],d1:[1345,930],D:[1310,960],p1:[1385,860],b1:[1375,760],Ba:[1310,705],b2:[1180,640],b3:[1130,520],b4:[1180,465],b5:[1255,395],r1:[1310,310],Py:[1435,250],r2:[1480,330],J:[1590,400],Hm:[1190,270],Oo:[1345,190],g1:[1060,545],g2:[965,570],g3:[960,640],g4:[1010,730],g5:[1055,780],S:[870,820],g6:[1150,790],g7:[870,610],Pg:[785,590],w1:[710,590],w2:[690,490],w3:[610,420],w4:[500,380],V:[420,385],C:[390,470],Si:[485,430],a1:[430,540],a2:[430,700],a3:[440,800],a4:[490,960],O:[290,790],c1:[570,970],L:[600,900],c2:[700,1000],c3:[800,960],c4:[815,880],q1:[915,900],q2:[1030,1010],q3:[1075,1200],q4:[1075,1330],Fb:[1110,1215],v1:[270,900],v2:[275,1060],v3:[275,1150],VV:[200,1105],Rr:[195,1190],v4:[370,1260],Dr:[375,1290],s2:[470,1250],Sb:[640,1160],sn:[600,1010]};
-const G={};'E-h E-t t-P t-k h-k h-q4 k-l1 l1-l2 l2-l3 l3-F F-fs fs-s1 s1-t l3-m1 M-m1 m1-d1 d1-D d1-p1 p1-b1 b1-Ba b1-g6 Ba-b2 b2-b3 b3-b4 b4-b5 b5-r1 r1-Py Py-r2 r2-J r1-Hm r1-Oo Oo-Py Oo-Hm b3-g1 g1-g2 g2-g3 g3-g4 g4-g5 g5-g6 g5-S g3-g7 g7-Pg Pg-w1 w1-w2 w2-w3 w3-w4 w4-V w4-Si V-C Si-C C-a1 a1-a2 a2-a3 a3-O a3-a4 a4-c1 c1-L c1-c2 c2-c3 c3-c4 c4-S S-q1 q1-q2 q2-q3 q3-Fb q3-q4 q4-l1 O-v1 a4-v1 v1-v2 v2-v3 v2-VV VV-Rr v3-Rr v3-v4 v4-Dr v4-s2 s2-Sb Sb-sn sn-c2 sn-c1'.split(' ').forEach(e=>{const[a,b]=e.split('-'),d=Math.hypot(N[a][0]-N[b][0],N[a][1]-N[b][1]);(G[a]??={})[b]=d;(G[b]??={})[a]=d});
+const N={E:[960,1560],h:[1060,1440],k:[1170,1430],t:[1190,1560],P:[1180,1640],l1:[1170,1360],l2:[1290,1280],l3:[1395,1215],F:[1480,1320],fs:[1500,1560],s1:[1380,1590],M:[1340,1120],m1:[1395,1080],d1:[1345,930],D:[1310,960],p1:[1385,860],b1:[1375,760],Ba:[1310,705],b2:[1180,640],b3:[1130,520],b4:[1180,465],b5:[1255,395],r1:[1310,310],Py:[1435,250],r2:[1480,330],J:[1590,400],Hm:[1190,270],Oo:[1345,190],g1:[1060,545],g2:[965,570],g3:[960,640],g4:[1010,730],g5:[1055,780],S:[870,820],g6:[1150,790],g7:[870,610],Pg:[785,590],w1:[710,590],w2:[690,490],w3:[610,420],w4:[500,380],V:[420,385],C:[390,470],Si:[485,430],a1:[430,540],a2:[430,700],a3:[440,800],a4:[490,960],O:[290,790],c1:[570,970],L:[600,900],c2:[700,1000],c3:[800,960],c4:[815,880],q1:[915,900],q2:[1030,1010],q3:[1075,1200],q4:[1075,1330],Fb:[1110,1215],v1:[270,900],v2:[275,1060],v3:[275,1150],VV:[200,1105],Rr:[195,1190],v4:[370,1260],Dr:[375,1290],s2:[470,1250],Sb:[640,1160],sl:[915,985],n1:[1086,412],n2:[1036,313],n3:[978,238],n4:[845,205],n5:[696,217],n6:[525,217],n7:[505,255]};
+const G={};'E-h E-t t-P t-k h-k h-q4 k-l1 l1-l2 l2-l3 l3-F F-fs fs-s1 s1-t l3-m1 M-m1 m1-d1 d1-D d1-p1 p1-b1 b1-Ba b1-g6 Ba-b2 b2-b3 b3-b4 b4-b5 b5-r1 r1-Py Py-r2 r2-J r1-Hm r1-Oo Oo-Py Oo-Hm b3-g1 g1-g2 g2-g3 g3-g4 g4-g5 g5-g6 g5-S g3-g7 g7-Pg Pg-w1 w1-w2 w2-w3 w3-w4 w4-V w4-Si V-C Si-C C-a1 a1-a2 a2-a3 a3-O a3-a4 a4-c1 c1-L c1-c2 c2-c3 c3-c4 c4-S S-q1 q1-q2 q2-q3 q3-Fb q3-q4 q4-l1 O-v1 a4-v1 v1-v2 v2-v3 v2-VV VV-Rr v3-Rr v3-v4 v4-Dr v4-s2 s2-Sb Sb-sl sl-q1 b4-n1 n1-n2 n2-n3 n3-n4 n4-n5 n5-n6 n6-n7 n7-w4'.split(' ').forEach(e=>{const[a,b]=e.split('-'),d=Math.hypot(N[a][0]-N[b][0],N[a][1]-N[b][1]);(G[a]??={})[b]=d;(G[b]??={})[a]=d});
 const memo={};
-function way(a,b){const k=a+'>'+b;if(memo[k])return memo[k];const D={[a]:0},P={},Q=new Set(Object.keys(N));while(Q.size){let u;for(const x of Q)if(D[x]!=null&&(u==null||D[x]<D[u]))u=x;if(u==null||u===b)break;Q.delete(u);for(const v in G[u]){const d=D[u]+G[u][v];if(D[v]==null||d<D[v]){D[v]=d;P[v]=u}}}const p=[b];while(p[0]!==a)p.unshift(P[p[0]]);return memo[k]={p,min:Math.max(1,Math.round(D[b]*.483/60))}}
+function way(a,b){const k=a+'>'+b;if(memo[k])return memo[k];const D={[a]:0},P={},Q=new Set(Object.keys(N));while(Q.size){let u;for(const x of Q)if(D[x]!=null&&(u==null||D[x]<D[u]))u=x;if(u==null||u===b)break;Q.delete(u);if(u==='Sb'&&a!=='Sb')continue;/* niet dwars door het bos als sluiproute */for(const v in G[u]){const d=D[u]+G[u][v];if(D[v]==null||d<D[v]){D[v]=d;P[v]=u}}}const p=[b];while(p[0]!==a)p.unshift(P[p[0]]);return memo[k]={p,min:Math.max(1,Math.round(D[b]*.483/60))}}
 const geo=n=>(51.65379826-N[n][0]/1800*.00780517).toFixed(5)+','+(5.05522907-N[n][1]/1800*.01257956).toFixed(5);
 
 /* k: soort, q: minuten bij rustig/druk, min: minimale lengte, met: begeleiding tot deze lengte, solo: single rider */
@@ -240,17 +240,17 @@ jo:{n:'Joris en de Draak',k:'samen',at:'J',q:[25,40],min:110,met:120,p:'Houten a
 py:{n:'Python',k:'snel',at:'Py',q:[15,25],min:120,solo:1,p:'Twee loopings en een kurkentrekker.',t:'Met babyswitch: ouders kunnen elkaar afwisselen. Vraag het bij de ingang.'},
 hm:{n:'Halve Maen',at:'Hm',met:120,p:'Schommelschip aan hetzelfde plein.',t:'Onder 1,20 m met iemand van 16 jaar of ouder. Bronnen verschillen hierover, dus kijk op het bord. Wachten op het plein kan ook.'},
 sy:{n:'Symbolica',k:'samen',at:'S',q:[30,40],solo:1,p:'Met Pardoes door het paleis.',t:'Geen minimale lengte bekend.'},
-pg:{n:'Pagode',k:'opt',at:'Pg',q:[20,25],met:100,p:'Het hele park van bovenaf.',t:'Ligt op de route naar Carnaval Festival. Gaat bij harde wind vaak niet.'},
+pg:{n:'Pagode',k:'opt',at:'Pg',q:[20,25],met:100,p:'Het hele park van bovenaf.',t:'Ligt op de route van Vogel Rok naar Fata Morgana. Gaat bij harde wind vaak niet.'},
 ca:{n:'Carnaval Festival',k:'samen',at:'C',q:[15,20],met:100,p:'Rustig rondje om de wereld.',t:'Het liedje krijg je er gratis bij.'},
 vr:{n:'Vogel Rok',k:'snel',at:'V',q:[15,25],min:120,p:'Achtbaan in het pikkedonker.',t:'Ligt naast Carnaval Festival.'},
 si:{n:'Sirocco',at:'Si',met:100,p:'Draaiende bootjes, recht tegenover.',t:'Bij mooi weer is er ook waterspeelplaats Archipel.'},
 vv:{n:'Villa Volta',k:'eng',at:'VV',q:[20,30],met:100,p:'Het huis lijkt over de kop te gaan.',t:'Geen minimale lengte. Onder 1,00 m met begeleiding.'},
 rr:{n:'Ravenring',at:'Rr',min:90,met:120,opt:1,p:'Zweven op ravenvleugels, naast Villa Volta.',t:'Nieuw sinds december 2026. Onder 1,20 m met een volwassene.'},
 dr:{n:'Droomvlucht',k:'samen',at:'Dr',q:[25,40],met:100,p:'Zwevend langs elfen en trollen.',t:'Dicht voor groot onderhoud van 4 januari tot en met 25 maart 2027.'},
-sp:{n:'Sprookjesbos',k:'samen',at:'Sb',out:'sn',q:[45,45],p:'Wandelen langs de sprookjes, iedereen in eigen tempo.',t:'De ingang ligt naast Droomvlucht.'},
+sp:{n:'Sprookjesbos',k:'samen',at:'sl',out:'s2',q:[45,45],p:'Wandelen langs de sprookjes, iedereen in eigen tempo.',t:'Ga naar binnen bij Langnek, schuin tegenover Symbolica. Bij Droomvlucht kom je er weer uit.'},
 fm:{n:'Fata Morgana',k:'samen',at:'F',q:[15,20],met:120,p:'Varen door duizend-en-één-nacht.',t:'Pinokkio’s ligt aan de overkant van het water.'},
 aq:{n:'Aquanura',k:'opt',at:'t',p:'Watershow van een kwartier, vlak bij Pinokkio’s. ',t:'De mooiste plek is aan het water bij het theater of aan de overkant.'}};
-const ORDER=['dm','mm','ba','jo','py','sy','pg','ca','vr','vv','dr','sp','fm'], PAIR={dm:'fb',ba:'wa',py:'hm',vr:'si',vv:'rr'};
+const ORDER=['dm','mm','ba','jo','py','sy','sp','dr','vv','ca','vr','pg','fm'], PAIR={dm:'fb',ba:'wa',py:'hm',vr:'si',vv:'rr'};
 const LUNCH={Oo:{n:'Station de Oost',p:'Grote stationshal met meerdere eetbalies onder één dak.',t:'Naast Python. Er zijn broodjes, fruit, snacks, kebab en Turkse pizza, dus iedereen kan iets anders kiezen. '}};
 const LID={'dm':'1f356f6c-2033-48bb-b2d1-761c73441ac1','fb':'8d1d7988-852c-4cab-a71b-d2a4ca3d9501','mm':'40a68fb1-428e-4a79-82ac-58e87182a3d1','ba':'b6b1ed81-620b-4994-a65b-e6a0a123fa0f','jo':'5db59b64-d2cd-4211-a1fa-b4369b6e110a','py':'c0137454-0e1f-451e-85bd-aef4f443c51e','hm':'2ce42f6a-0f0c-471b-9706-3a9c6007bda0','sy':'de36a8e7-8c57-459e-8786-4e63e24427d1','pg':'27551b3f-7188-4bd6-b6b9-6bdd6b0f6ddd','ca':'96f50f4d-0452-4d25-8763-c34d2da4353e','vr':'1fdcb9bd-7ce3-4b23-a89c-b6d5f338cae9','si':'fadc81f8-28ab-4bdc-b12b-38b1bd728bd7','vv':'454f83b8-b767-44a9-a911-e650901e4520','rr':'d8045434-6a4a-4e28-8af3-caed8bb9abde','dr':'bd02be82-ce77-4c38-8c8d-567df7810648','fm':'5e55ad4a-d288-451f-9185-a301bc3d2757'},
 AQ='47784759-d88d-439f-9f14-6bf0206aa722',PIN='65f91855-49fb-41a7-9726-9de9cd4e7a13',OOST=/^Station de Oost/,
@@ -304,6 +304,9 @@ const vol=we||[['02-06','02-14'],['02-20','02-28'],['03-26','03-29'],['04-24','0
 const a=days[d];return{h:a||h||['10:00','18:00'],known:a?2:h?1:0,q:vol?'d':'r'}}
 const shut=id=>!!(st.date&&SHUT[id]&&st.date>=SHUT[id][0]&&st.date<=SHUT[id][1])||(dag()&&vers()&&live.w[id]?.s==='REFURBISHMENT');
 
+/* zonsondergang in Kaatsheuvel, in minuten; het Sprookjesbos moet een half uur eerder klaar zijn */
+function zon(d){const D=new Date((d||'2027-01-01')+'T17:00'),n=Math.round((D-new Date(D.getFullYear(),0,0))/864e5),r=Math.PI/180,B=2*Math.PI*(n-81)/364,z=Math.asin(.39795*Math.cos(2*Math.PI*(n-173)/365.25)),f=51.65*r,h=Math.acos((Math.sin(-.833*r)-Math.sin(f)*Math.sin(z))/(Math.cos(f)*Math.cos(z)))/r;
+return Math.round(720-4*5.05-(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))+4*h-D.getTimezoneOffset())}
 const did=i=>!!(st.done[i]||st.done[PAIR[i]]);
 /* duur met de echte rij voor stops die binnen een uur beginnen. Later op de dag telt een lange rij half mee, een korte niet: 's ochtends is het overal nog rustig */
 function liveD(id,s){if(!dag()||!RIDE[id])return 0;const m=nu();if(s<m-5||did(id))return st.vast[id]||0;if(!parkOpen())return 0;
@@ -316,9 +319,9 @@ const dur=(id,s)=>st.dur[id]||liveD(id,s)||(id==='sp'&&opt.short?30:R[id].q[st.q
 const add=(id,o)=>{const w=way(pos,o.at).min,k=Math.max(st.done[id]||0,st.done[PAIR[id]]||0);let s=r5(t+w);const d=o.d||dur(id,s);let e=s+d;if(kl>1&&k===kl){e=kl;s=Math.min(s,e)}out.push({id,...o,d,s,e,w,from:pos});t=e;pos=o.out||o.at};
 const lunch=()=>add('lu',{at:slot.at,d:st.dur.lu||(opt.short?40:45)});
 for(const id of ORDER){if(ids.includes(id))add(id,{at:R[id].at,out:R[id].out});if(slot.a===id)lunch()}
-const ar=r5(t+way(pos,'P').min),lu=out.find(x=>x.id==='lu').s;
-const post=[];t=DIN+75;pos='P';for(const id of opt.after||[]){const r=R[id],w=way(pos,id==='sp'?'sn':r.at).min,s=r5(t+w),d=st.dur[id]||liveD(id,s)||(id==='sp'?30:r.q[st.q==='d'?1:0]);post.push({id,at:r.at,s,e:s+d,d,w,from:pos});t=s+d;pos=r.out||r.at}
-return{out,post,ar,slot:slot.a,pos:out.at(-1).out||out.at(-1).at,fit:ar<=BY,okPost:!post.length||t<=T(st.close),cost:Math.max(0,T('11:55')-lu,lu-T('13:00'))*3+ar}}
+const ar=r5(t+way(pos,'P').min),lu=out.find(x=>x.id==='lu').s,bos=out.find(x=>x.id==='sp'),licht=!bos||did('sp')||bos.e<=zon(st.date)-30;
+const post=[];t=DIN+75;pos='P';for(const id of opt.after||[]){const r=R[id],w=way(pos,r.at).min,s=r5(t+w),d=st.dur[id]||liveD(id,s)||r.q[st.q==='d'?1:0];post.push({id,at:r.at,s,e:s+d,d,w,from:pos});t=s+d;pos=r.out||r.at}
+return{out,post,ar,slot:slot.a,pos:out.at(-1).out||out.at(-1).at,fit:ar<=BY&&licht,okPost:!post.length||t<=T(st.close),cost:Math.max(0,T('11:55')-lu,lu-T('13:00'))*3+ar+(licht?0:500)}}
 function plan(){
 let ids=ORDER.filter(i=>!st.skip.includes(i)&&!(shut(i)&&i!=='vv'));
 const slots=['mm','ba','jo','py','sy'].map(a=>({a,at:'Oo'}));
@@ -327,13 +330,14 @@ let r=best(ids,{}),l=ids;
 /* wat op de dag zelf al voorbij is, laten we staan */
 const weg=new Set(dag()?r.out.filter(x=>x.e<=nu()).map(x=>x.id):[]);
 const no=(l,...x)=>l.filter(i=>!x.includes(i)||did(i)||weg.has(i)), has=i=>ids.includes(i)&&!did(i)&&!weg.has(i);
-/* eerst alles proberen, daarna zo min mogelijk weglaten; gezamenlijke attracties wegen het zwaarst */
-const W={py:5,vr:5,ba:9,vv:7,ca:8,fm:8,jo:9,mm:9,sy:9,dr:9,sp:9,dm:14},eerst=dag()?r.out.find(x=>x.id!=='lu'&&!did(x.id)&&!weg.has(x.id))?.id:'',
+/* eerst alles proberen, daarna zo min mogelijk weglaten; gezamenlijke attracties wegen het zwaarst.
+   Baron 1898 valt nooit vanzelf af, en het Sprookjesbos schuift nooit naar de avond */
+const W={py:5,vr:5,ba:9,vv:7,ca:8,fm:8,jo:9,mm:9,sy:9,dr:9,sp:13,dm:14},eerst=dag()?r.out.find(x=>x.id!=='lu'&&!did(x.id)&&!weg.has(x.id))?.id:'',
 /* op de dag zelf: een attractie met een lange rij valt eerder af, en de eerstvolgende stop blijft staan als de rij meevalt */
-extra=i=>Math.max(0,(r.out.find(x=>x.id===i)?.d||0)-R[i].q[st.q==='d'?1:0]),Z=i=>W[i]-extra(i)/8+(i===eerst&&extra(i)<15?20:0),base=no(ids,'pg'),free=base.filter(has);
+extra=i=>Math.max(0,(r.out.find(x=>x.id===i)?.d||0)-R[i].q[st.q==='d'?1:0]),Z=i=>W[i]-extra(i)/8+(i===eerst&&extra(i)<15?20:0),base=no(ids,'pg'),free=base.filter(i=>has(i)&&i!=='ba');
 if(!r.fit){const subs=[];for(let m=0;m<1<<free.length;m++){const x=free.filter((_,i)=>m>>i&1);subs.push([x.reduce((a,i)=>a+Z(i),0),x])}subs.sort((a,b)=>a[0]-b[0]);
-find:for(const[,x]of subs){l=no(base,...x);const f=l.includes('fm')&&has('fm'),p=l.includes('sp')&&has('sp');
-for(const o of[{},{short:1},f&&{after:['fm']},f&&{short:1,after:['fm']},p&&{after:['sp']},f&&p&&{after:['fm','sp']}]){if(!o)continue;r=best(no(l,...(o.after||[])),o);if(r.fit&&r.okPost)break find}}}
+find:for(const[,x]of subs){l=no(base,...x);const f=l.includes('fm')&&has('fm');
+for(const o of[{},{short:1},f&&{after:['fm']},f&&{short:1,after:['fm']}]){if(!o)continue;r=best(no(l,...(o.after||[])),o);if(r.fit&&r.okPost)break find}}}
 r.ids=l;
 r.left=ORDER.filter(i=>!r.ids.includes(i));return r}
 
@@ -343,7 +347,7 @@ function may(r){const c=+st.cm;if(!(c>=60)||!(r.min||r.met))return'';return r.mi
 const pathI='M50 0V100',Y='M50 0V20C50 60 25 45 25 100M50 0V20C50 60 75 45 75 100',A='M25 0C25 55 50 40 50 80V100M75 0C75 55 50 40 50 80V100',X='M25 0C25 32 50 26 50 50 50 74 25 68 25 100M75 0C75 32 50 26 50 50 50 74 75 68 75 100';
 let li=0;
 function link(a,b,txt){const d=a&&b?X:b?Y:a?A:pathI,i=li++,l=d===pathI;return`<div class="link${a||b?' tall':''}"><svg class="pad" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${['a','b','c'].map(c=>`<path class="${c}" d="${d}"/>`).join('')}</svg>${l?`<svg class="deco" style="left:${3+i*7%13}%"><use href="#pad${i%3?2:1}"/></svg><svg class="deco" style="right:${3+i*11%13}%"><use href="#pad${i%3?1:2}"/></svg>`:''}<span>${txt}</span></div>`}
-function card(id,x,cls,tag,time){const r=x.id==='lu'?LUNCH[x.at]:R[id],k=x.k||r.k||'';const m=may(r);return`<article class="card ${cls} ${k==='samen'?'':k} ${st.done[id]?'done':''}" id="s-${id}"><div class="top"><time>${st.done[id]>1&&dag()?`Klaar ${H(st.done[id])}`:time}</time><span class="tag">${tag}</span></div><h3>${r.n}</h3><p>${r.p}</p>${m||len(r)?`<p class="len">${m||len(r)}</p>`:''}${x.id==='lu'?eetUur('oost'):badge(id)}<div class="act"><button type="button" data-more="${id}">Meer</button>${id==='wa'?'':`<button type="button" data-done="${id}" aria-pressed="${!!st.done[id]}" aria-label="${R[id]?.n||'Lunch'} gedaan"><i>Gedaan </i>✓</button>`}</div></article>`}
+function card(id,x,cls,tag,time){const r=x.id==='lu'?LUNCH[x.at]:R[id],k=x.k||r.k||'';const m=may(r);return`<article class="card ${cls} ${k==='samen'?'':k} ${st.done[id]?'done':''}" id="s-${id}"><div class="top"><time>${st.done[id]>1&&dag()?`Klaar ${H(st.done[id])}`:time}</time><span class="tag">${tag}</span></div><h3>${r.n}</h3><p>${r.p}</p>${m||len(r)?`<p class="len">${m||len(r)}</p>`:''}${id==='sp'&&st.date?`<p class="len">Bij daglicht, de zon gaat onder om ${H(zon(st.date))}</p>`:''}${x.id==='lu'?eetUur('oost'):badge(id)}<div class="act"><button type="button" data-more="${id}">Meer</button>${id==='wa'?'':`<button type="button" data-done="${id}" aria-pressed="${!!st.done[id]}" aria-label="${R[id]?.n||'Lunch'} gedaan"><i>Gedaan </i>✓</button>`}</div></article>`}
 const eetUur=k=>{const o=dag()&&live?.d===iso()&&live[k];return o?.length?`<p class="len">Vandaag open ${o.map(x=>x[0]).sort()[0]}–${o.map(x=>x[1]).sort().at(-1)}</p>`:''};
 const goesA=k=>({all:1,es:1,s:k==='snel',e:k==='eng',r:0})[st.who];
 let cur,blocks;
@@ -366,7 +370,7 @@ h+=link(false,false,'Afsluiter')+`<div class="row">${card('aq',{id:'aq'},'solo',
 $('route').innerHTML=h;if(fs)document.querySelector('#route '+fs)?.focus({preventScroll:true});
 if(dag()){let ch=0;for(const b of blocks)if(RIDE[b.id]&&b.s>=nu()-5&&b.s<=nu()+60&&parkOpen()&&st.vast[b.id]!==b.d){st.vast[b.id]=b.d;ch=1}if(ch)save()}
 /* buiten de route */
-const L=cur.left.map(i=>[i,shut(i)?'Dicht voor onderhoud op deze dag':st.skip.includes(i)?'Overgeslagen':i==='pg'?'Past er bij deze tijden niet bij':'Past niet vóór 17:00'].map((x,n)=>n&&dag()&&x.startsWith('Past')&&live?.w[i]?.m>=15?x+`. ${wt(i)}`:x));if(shut('vv')&&!L.some(l=>l[0]==='vv'))L.push(['vv','Dicht voor onderhoud op deze dag']);
+const L=cur.left.map(i=>[i,shut(i)?'Dicht voor onderhoud op deze dag':st.skip.includes(i)?'Overgeslagen':i==='pg'?'Past er bij deze tijden niet bij':i==='sp'?'Past niet meer bij daglicht':'Past niet vóór 17:00'].map((x,n)=>n&&dag()&&x.startsWith('Past')&&live?.w[i]?.m>=15?x+`. ${wt(i)}`:x));if(shut('vv')&&!L.some(l=>l[0]==='vv'))L.push(['vv','Dicht voor onderhoud op deze dag']);
 $('rest').hidden=!L.length;$('rest').innerHTML='<h2>Niet in de route</h2>'+L.map(([i,w])=>`<div><p><b>${R[i].n}</b><br>${w}</p>${st.skip.includes(i)&&!shut(i)?`<button type="button" data-back="${i}">Zet terug</button>`:''}</div>`).join('')+(L.some(l=>l[1].startsWith('Past niet'))?'<p>Liever deze dan iets anders? Sla een andere attractie over via “Meer”, dan schuift het plan vanzelf op.</p>':'');
 /* dag */
 const dt=st.date&&new Date(st.date+'T12:00');
@@ -386,9 +390,9 @@ map();rijen();now();cal()}
 
 function map(){
 const col={eng:'#43194f',snel:'#c81e2c',samen:'#0d4034',opt:'#8a5f1f',eten:'#a83c4a'};
-const nudge={V:[455,335],C:[330,500],VV:[170,1090],Dr:[380,1310],M:[1370,1120],D:[1300,950],Oo:[1320,180],J:[1600,410],F:[1510,1330],Sb:[640,1180],P:[1190,1650]};
-const lab={dm:['end',-55,20],mm:['end',-52,20],ba:['end',-55,22],jo:['end',10,110],py:['start',52,8],sy:['middle',0,-60],pg:['middle',0,-58],ca:['start',52,38],vr:['start',55,10],vv:['start',52,0],dr:['start',50,45],sp:['start',52,20],fm:['middle',10,108],lu:['end',-55,20],di:['start',58,20]};
-let pts=[];const ps=blocks.flatMap(b=>b.id==='sp'?[way(b.from,b.at).p,way('Sb','sn').p]:[way(b.from,b.at).p]);
+const nudge={V:[455,335],C:[330,500],VV:[170,1090],Dr:[380,1310],M:[1370,1120],D:[1300,950],Oo:[1320,180],J:[1600,410],F:[1510,1330],sl:[640,1180],P:[1190,1650]};
+const lab={dm:['end',-55,20],mm:['end',-52,20],ba:['end',-55,22],jo:['end',10,110],py:['start',52,8],sy:['end',-55,20],pg:['middle',0,105],ca:['start',52,38],vr:['start',55,10],vv:['start',52,0],dr:['start',50,45],sp:['start',52,20],fm:['middle',10,108],lu:['end',-55,20],di:['start',58,20]};
+let pts=[];const ps=blocks.flatMap(b=>b.id==='sp'?[way(b.from,b.at).p,way('sl','Sb').p,way('Sb','s2').p]:[way(b.from,b.at).p]);
 const line=ps.map(p=>p.map((k,i)=>(i?'L':'M')+N[k]).join('')).join('');
 const water='fill="#9fd0de"',wood='fill="#a9cd97"';
 $('map').innerHTML=`<path fill="#d5e6c3" d="M210 190Q800 60 1560 170 1740 230 1710 640T1690 1560Q1640 1690 1250 1735T700 1640 260 1500 105 1130 130 640Q110 260 210 190z"/>
