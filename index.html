@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="nl"><head><meta charset="utf-8">
 <title>Dagje Efteling</title>
-<meta name="description" content="Onze dagplanning voor de Efteling, met live wachttijden.">
+<meta name="description" content="Ons pad door de Efteling, met live wachttijden.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d4034">
-<meta property="og:title" content="Dagje Efteling"><meta property="og:description" content="Onze route met tijden en live wachtrijen.">
+<meta property="og:title" content="Dagje Efteling"><meta property="og:description" content="Ons pad langs alle attracties, met live wachtrijen.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Grenze+Gotisch:wght@600;700&display=swap">
@@ -12,7 +12,7 @@
 :root{--wood:#0d4034;--wood2:#0a3329;--sand:#f3dcae;--edge:#c39a5b;--ink:#2a1230;--soft:#5f4a63;--paper:#fffdfa;--pink:#ffc6bb;--red:#c81e2c;--plum:#43194f;--line:#e6d8dc}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding:16px 0 96px;scroll-behavior:smooth}
-body{margin:0;color-scheme:light;background:var(--wood);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;word-spacing:.04em;overflow-x:clip;padding-bottom:84px}
+body{margin:0;color-scheme:light;background:var(--wood);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;font-variant-numeric:lining-nums;word-spacing:.04em;overflow-x:clip;padding-bottom:92px}
 h1,h2{font-family:"Grenze Gotisch","Alegreya Sans",serif;font-weight:700;line-height:1;margin:0}
 h3,p{margin:0}
 button,input,select{font:inherit;color:inherit}
@@ -63,8 +63,8 @@ button,.btn{min-height:44px;border:0;border-radius:10px;padding:8px 16px;backgro
 .row.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .card{background:var(--paper);border-radius:16px;padding:12px 14px 10px;display:flex;flex-direction:column;gap:4px;scroll-margin:20px}
 .solo{width:min(100%,440px);justify-self:center}
-.card .top{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:space-between;font-weight:700}
-.card time{font-size:18px;font-weight:800;font-variant-numeric:lining-nums tabular-nums}
+.card .top{display:flex;align-items:center;gap:2px 8px;justify-content:space-between;font-weight:700}
+.nr{flex:none;display:grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border-radius:16px;background:var(--ink);color:#fff;font-size:18px;font-weight:800}.eng .nr,.snel .nr{background:#fff;color:var(--ink)}
 .tag{font-size:15px;opacity:.88}
 .card h3{font-size:22px;font-weight:800;line-height:1.08;overflow-wrap:break-word;hyphens:manual}
 .solo h3{font-size:26px}
@@ -82,12 +82,26 @@ button,.btn{min-height:44px;border:0;border-radius:10px;padding:8px 16px;backgro
 .now{box-shadow:0 0 0 5px #ffd34d}
 .off{filter:saturate(.35) brightness(.78)}.off p,.off .act{display:none}
 
+/* vlakbij en overgeslagen */
+.link.kort{height:30px}
+.by{width:min(100%,440px);justify-self:center;background:#fff6e4;border-radius:16px;padding:10px 6px 6px;outline:2px dashed var(--edge);outline-offset:-5px}
+.by p{font-weight:700;padding:2px 10px 4px}
+.by button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;text-align:left;justify-items:start;background:none;color:var(--ink);font-weight:500;line-height:1.25;padding:8px 10px;scroll-margin:40px}
+.by button+button{border-top:1.5px solid #ecd9b4;border-radius:0}
+.by b{font-size:19px;font-weight:800}.by i{font-style:normal;grid-column:1}
+.by .wait{grid-column:2;grid-row:1/3;align-self:center}
+.by .done b{text-decoration:line-through;text-decoration-thickness:2px}
+.sla{width:min(100%,440px);min-height:56px;justify-self:center;background:var(--wood2);color:#fff;border-radius:12px;padding:6px 6px 6px 10px;display:flex;gap:10px;align-items:center}
+.sla span:nth-child(2){flex:1}.sla b{display:block}.sla .nr{background:#3a6a5d}
+.sla button{background:var(--sand);color:var(--ink);flex:none}
+.snel3{display:flex;gap:8px}.snel3 button{flex:1 1 0;padding:8px 6px}
+
 /* live */
-.wait{align-self:flex-start;background:#fff;color:var(--ink);border-radius:8px;padding:2px 10px;font-weight:800;box-shadow:inset 0 0 0 1.5px rgba(42,18,48,.2)}
+.wait{align-self:flex-start;justify-self:start;background:#fff;color:var(--ink);border-radius:8px;padding:2px 10px;font-weight:800;box-shadow:inset 0 0 0 1.5px rgba(42,18,48,.2)}
 .wait.x{background:var(--ink);color:#fff}
 .off .wait,.done .wait{display:none}
 .q{display:grid;gap:4px;margin-top:18px}
-.q button{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5em;gap:12px;align-items:center;background:none;color:var(--ink);padding:0;border-radius:6px;text-align:left;justify-content:initial;min-height:44px}
+.q button{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 5em;gap:12px;align-items:center;background:none;color:var(--ink);padding:0;border-radius:6px;text-align:left;justify-content:initial;min-height:44px}
 .q i{display:block;height:20px;border-radius:0 6px 6px 0;min-width:4px}
 .q b{text-align:right;font-variant-numeric:lining-nums tabular-nums}
 .lh{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
@@ -106,10 +120,6 @@ h2{font-size:clamp(34px,8vw,46px);margin-bottom:12px}
 #map .n{font:800 46px "Alegreya Sans",sans-serif;text-anchor:middle;fill:#fff}
 #map .l{font:700 60px "Alegreya Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:#d5e6c3;stroke-width:14px;stroke-linejoin:round}
 #map a{cursor:pointer}
-.rest{display:grid;gap:8px;margin-top:20px;color:#fff}
-.rest h2{font-size:30px;margin:0}
-.rest div{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--wood2);border-radius:12px;padding:8px 8px 8px 14px;min-height:56px}
-.rest button{background:var(--sand);color:var(--ink);flex:none}
 ul{margin:0;padding:0;list-style:none}
 .todo li{padding:12px 0;border-top:1.5px solid rgba(42,18,48,.22)}
 .todo b{display:block;font-size:19px}
@@ -120,8 +130,8 @@ footer{color:#d6e6dd;font-size:15px;padding:24px 0}footer a{color:#fff}
 
 .bar{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px))}
 .bar div{max-width:680px;margin:0 auto;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.bar p{line-height:1.2;font-size:16px}.bar b{display:block;font-size:18px}.bar button{padding:8px 13px}
-.bar button{background:var(--sand);color:var(--ink);flex:none}
+.bar #nowT{flex:1;display:block;text-align:left;background:none;color:#fff;padding:0;font-weight:500;font-size:16px;line-height:1.2}.bar b{display:block;font-size:19px}
+.bar .bb button{padding:8px 13px;background:var(--sand);color:var(--ink)}.bar .bb button+button{background:#fff}
 
 dialog{border:0;padding:0;color:var(--ink);background:var(--paper);border-radius:20px 20px 0 0;width:100%;max-width:560px;max-height:88%;margin:auto auto 0;overflow:auto}
 dialog::backdrop{background:rgba(10,30,24,.72)}
@@ -130,8 +140,6 @@ dialog::backdrop{background:rgba(10,30,24,.72)}
 .sheet label{display:grid;gap:4px;font-weight:700}
 .sheet input,.sheet select{height:48px;border:1.5px solid #b9a5bd;border-radius:10px;padding:0 12px;background:#fff;width:100%;font-size:17px}
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.step{display:flex;align-items:center;gap:10px;font-weight:700}
-.step button{width:52px;font-size:22px;padding:0}.step output{min-width:76px;text-align:center;font-size:19px}
 @media(min-width:620px){dialog{margin:auto;border-radius:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -164,14 +172,13 @@ dialog::backdrop{background:rgba(10,30,24,.72)}
 <svg class="stub pad" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true" style="overflow:visible"><path class="a" d="M50 -3V40" style="stroke-linecap:butt"/><path class="b" d="M50 -3V40" style="stroke-linecap:butt"/></svg>
 <section class="panel" aria-label="Instellingen">
 <div class="day"><p><b id="dayT"></b><span id="dayS"></span></p><button id="openDay" type="button">Dag kiezen</button></div>
-<button id="share" class="btn2" type="button" hidden>Deel deze dag met de familie</button>
+<div class="snel3"><button id="naarK" class="btn2" type="button">Kaart</button><button id="naarQ" class="btn2" type="button">Wachtrijen</button><button id="share" class="btn2" type="button">Delen</button></div>
 <p class="warn" id="warn" hidden></p>
 <fieldset class="who"><legend>Met wie loop je mee?</legend><div id="who"></div></fieldset>
 <div class="cm"><label for="cm"><b>Lengte van je kind</b></label><input id="cm" type="number" inputmode="numeric" min="60" max="210" placeholder="cm"><span class="small">Dan zie je per attractie of het mag.</span></div>
 </section>
 </div>
 <div id="route"></div>
-<section class="rest" id="rest" hidden></section>
 </div>
 
 <section class="band pinkb" id="rijen" style="margin-top:40px"><div class="wide" style="max-width:760px">
@@ -182,14 +189,14 @@ dialog::backdrop{background:rgba(10,30,24,.72)}
 </div></section>
 
 <section class="band light" id="kaart"><div class="wide mapw">
-<div><h2>De route op de kaart</h2>
-<p style="max-width:60ch">Tik op een nummer om naar die stop te gaan. De kaart ligt net als de parkplattegrond: het oosten is boven, de ingang onderaan.</p></div>
-<svg id="map" viewBox="90 130 1640 1620" role="img" aria-label="Schematische kaart van de route"></svg>
+<div><h2>Het pad op de kaart</h2>
+<p style="max-width:60ch">Tik op een nummer om naar die stop te gaan. De kleine stippen zijn de andere attracties vlak bij het pad. De kaart ligt net als de parkplattegrond: het oosten is boven, de ingang onderaan.</p></div>
+<svg id="map" viewBox="90 80 1640 1670" role="img" aria-label="Schematische kaart van de route"></svg>
 </div></section>
 
 <section class="band pinkb"><div class="wide two">
 <div><h2>In je agenda</h2>
-<p id="calP">Zet de hele planning in één keer in je agenda, of plak hem als bericht in de familie-app.</p>
+<p id="calP"></p>
 <div class="btns"><a class="btn" id="gcal" target="_blank" rel="noopener">Google Agenda</a><button id="ics" type="button">Agendabestand (.ics)</button><button id="copy" class="btn2" type="button">Kopieer als tekst</button></div>
 <p class="small" id="copied" role="status"></p>
 </div>
@@ -197,15 +204,15 @@ dialog::backdrop{background:rgba(10,30,24,.72)}
 <ul class="todo">
 <li><b>Tafel bij Pinokkio’s voor 17:00</b>Online kan tot twee dagen vooraf, tot 19 personen. Daarna bel je +31 416 537 777. Vraag meteen of het restaurant die avond open is. De tafel blijft 15 minuten staan. <a href="https://www.efteling.com/nl/park/restaurants/pinokkios-restaurant" target="_blank" rel="noopener">Naar het restaurant</a></li>
 <li><b>Openingstijden en onderhoud checken</b>Beide kunnen nog wijzigen. <a href="https://www.efteling.com/nl/park/informatie" target="_blank" rel="noopener">Parkinformatie</a> en <a href="https://www.eftel-site.nl/efteling/gesloten-attracties" target="_blank" rel="noopener">gesloten attracties</a></li>
-<li><b>Kinderen meten, met schoenen aan</b>Baron 1898 kan vanaf 1,32 m. Python, Vogel Rok en Danse Macabre vanaf 1,20 m.</li>
-<li><b>Deze app op je beginscherm</b>iPhone: tik op Deel en dan “Zet op beginscherm”. Android: open het menu en kies “Toevoegen aan startscherm”. Het plan werkt dan ook zonder bereik.</li>
+<li><b>Kinderen meten, met schoenen aan</b>Baron 1898 kan vanaf 1,32 m. Python, Vogel Rok, Danse Macabre en De Vliegende Hollander vanaf 1,20 m. Hooghmoed en Max & Moritz vanaf 0,90 m.</li>
+<li><b>Deze app op je beginscherm</b>iPhone: tik op Deel en dan “Zet op beginscherm”. Android: open het menu en kies “Toevoegen aan startscherm”. Het pad werkt dan ook zonder bereik.</li>
 <li><b>Efteling-app op één telefoon per groepje</b>Handig als reserve, en voor bestellen en reserveren in het park.</li>
 </ul></div>
 </div></section>
-<footer><div class="wide">Eigen familieplanning, niet van de Efteling. Tijden zijn schattingen. Op de dag zelf rekent de app voor het komende uur met de echte rijen. Lengte-eisen en onderhoud nagezocht op 31 december 2026, deels bij fansites. Het bord bij de attractie gaat altijd voor.</div></footer>
+<footer><div class="wide">Eigen familieplanning, niet van de Efteling. Lengte-eisen en onderhoud nagezocht rond de jaarwisseling van 2027, deels bij fansites. Het bord bij de attractie gaat altijd voor.</div></footer>
 </main>
 
-<div class="bar"><div><p id="nowT" role="status"></p><span class="bb"><button id="qB" type="button">Rijen</button><button id="nowB" type="button"></button></span></div></div>
+<div class="bar"><div><button type="button" id="nowT"></button><span class="bb" id="nowB"></span></div></div>
 
 <dialog id="dlg" aria-labelledby="dlgH"><div class="sheet" id="sheet"></div></dialog>
 <dialog id="dayDlg" aria-labelledby="dayH"><form class="sheet" id="dayF">
@@ -213,64 +220,79 @@ dialog::backdrop{background:rgba(10,30,24,.72)}
 <label for="fD">Datum<input id="fD" type="date"></label>
 <div class="pair"><label for="fO">Park open<input id="fO" type="time" step="300"></label><label for="fC">Park dicht<input id="fC" type="time" step="300"></label></div>
 <p class="small" id="fN"></p>
-<label for="fQ">Drukte<select id="fQ"><option value="r">Rustig: doordeweeks, geen vakantie</option><option value="d">Druk: weekend of vakantie</option></select></label>
-<p class="small">Tik na het opslaan op “Deel deze dag”. Wie die link opent, ziet hetzelfde plan.</p>
-<div class="btns" style="margin:0"><button type="submit">Opslaan</button><button class="btn2" type="button" id="dayX">Sluiten</button></div>
+<p class="small">Tik na het opslaan op “Delen”. Wie die link opent, heeft dezelfde dag staan.</p>
+<div class="btns" style="margin:0"><button type="submit">Opslaan</button><button class="btn2" type="button" id="dayX">Sluiten</button><button class="btn2" type="button" id="wis">Wis alle vinkjes</button></div>
 </form></dialog>
 
 <script>
 {
-const $=i=>document.getElementById(i), T=s=>{const[a,b]=s.split(':');return a*60+ +b}, H=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'), r5=m=>Math.round(m/5)*5;
+const $=i=>document.getElementById(i), T=s=>{const[a,b]=s.split(':');return a*60+ +b}, H=m=>String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'), M=c=>(c/100).toFixed(2).replace('.',',')+' m';
 
 /* Looppaden, afgelezen van de parkplattegrond (1800 x 1800, 0,483 m per punt) */
 const N={E:[960,1560],h:[1060,1440],k:[1170,1430],t:[1190,1560],P:[1180,1640],l1:[1170,1360],l2:[1290,1280],l3:[1395,1215],F:[1480,1320],fs:[1500,1560],s1:[1380,1590],M:[1340,1120],m1:[1395,1080],d1:[1345,930],D:[1310,960],p1:[1385,860],b1:[1375,760],Ba:[1310,705],b2:[1180,640],b3:[1130,520],b4:[1180,465],b5:[1255,395],r1:[1310,310],Py:[1435,250],r2:[1480,330],J:[1590,400],Hm:[1190,270],Oo:[1345,190],g1:[1060,545],g2:[965,570],g3:[960,640],g4:[1010,730],g5:[1055,780],S:[870,820],g6:[1150,790],g7:[870,610],Pg:[785,590],w1:[710,590],w2:[690,490],w3:[610,420],w4:[500,380],V:[420,385],C:[390,470],Si:[485,430],a1:[430,540],a2:[430,700],a3:[440,800],a4:[490,960],O:[290,790],c1:[570,970],L:[600,900],c2:[700,1000],c3:[800,960],c4:[815,880],q1:[915,900],q2:[1030,1010],q3:[1075,1200],q4:[1075,1330],Fb:[1110,1215],v1:[270,900],v2:[275,1060],v3:[275,1150],VV:[200,1105],Rr:[195,1190],v4:[370,1260],Dr:[375,1290],s2:[470,1250],Sb:[640,1160],sl:[915,985],n1:[1086,412],n2:[1036,313],n3:[978,238],n4:[845,205],n5:[696,217],n6:[525,217],n7:[505,255]};
 const G={};'E-h E-t t-P t-k h-k h-q4 k-l1 l1-l2 l2-l3 l3-F F-fs fs-s1 s1-t l3-m1 M-m1 m1-d1 d1-D d1-p1 p1-b1 b1-Ba b1-g6 Ba-b2 b2-b3 b3-b4 b4-b5 b5-r1 r1-Py Py-r2 r2-J r1-Hm r1-Oo Oo-Py Oo-Hm b3-g1 g1-g2 g2-g3 g3-g4 g4-g5 g5-g6 g5-S g3-g7 g7-Pg Pg-w1 w1-w2 w2-w3 w3-w4 w4-V w4-Si V-C Si-C C-a1 a1-a2 a2-a3 a3-O a3-a4 a4-c1 c1-L c1-c2 c2-c3 c3-c4 c4-S S-q1 q1-q2 q2-q3 q3-Fb q3-q4 q4-l1 O-v1 a4-v1 v1-v2 v2-v3 v2-VV VV-Rr v3-Rr v3-v4 v4-Dr v4-s2 s2-Sb Sb-sl sl-q1 b4-n1 n1-n2 n2-n3 n3-n4 n4-n5 n5-n6 n6-n7 n7-w4'.split(' ').forEach(e=>{const[a,b]=e.split('-'),d=Math.hypot(N[a][0]-N[b][0],N[a][1]-N[b][1]);(G[a]??={})[b]=d;(G[b]??={})[a]=d});
 const memo={};
 function way(a,b){const k=a+'>'+b;if(memo[k])return memo[k];const D={[a]:0},P={},Q=new Set(Object.keys(N));while(Q.size){let u;for(const x of Q)if(D[x]!=null&&(u==null||D[x]<D[u]))u=x;if(u==null||u===b)break;Q.delete(u);if(u==='Sb'&&a!=='Sb')continue;/* niet dwars door het bos als sluiproute */for(const v in G[u]){const d=D[u]+G[u][v];if(D[v]==null||d<D[v]){D[v]=d;P[v]=u}}}const p=[b];while(p[0]!==a)p.unshift(P[p[0]]);return memo[k]={p,min:Math.max(1,Math.round(D[b]*.483/60))}}
-const geo=n=>(51.65379826-N[n][0]/1800*.00780517).toFixed(5)+','+(5.05522907-N[n][1]/1800*.01257956).toFixed(5);
+const geo=n=>{const[x,y]=N[n]||n;return(51.65379826-x/1800*.00780517).toFixed(5)+','+(5.05522907-y/1800*.01257956).toFixed(5)};
 
-/* k: soort, q: minuten bij rustig/druk, min: minimale lengte, met: begeleiding tot deze lengte, solo: single rider */
+/* k: soort, min: minimale lengte, met: begeleiding tot deze lengte, solo: single rider */
 const R={
-dm:{n:'Danse Macabre',k:'eng',at:'D',q:[30,45],min:120,solo:1,p:'Spookverhaal in een oude abdij. Advies vanaf 8 jaar.',t:'De populairste van de dag, daarom meteen na opening.'},
+dm:{n:'Danse Macabre',k:'eng',at:'D',min:120,solo:1,p:'Spookverhaal in een oude abdij. Advies vanaf 8 jaar.',t:'De populairste van de dag, daarom meteen na opening.'},
 fb:{n:'Fabula',at:'Fb',met:100,p:'Vrolijke 4D-film, een kwartiertje binnen.',t:'Draait hij nog niet? Loop dan vast door naar Max & Moritz.'},
-mm:{n:'Max & Moritz',k:'samen',at:'M',q:[20,30],min:90,met:130,solo:1,p:'Twee achtbanen voor het hele gezin.',t:'Onder 1,30 m rijdt iemand van 16 jaar of ouder mee.'},
-ba:{n:'Baron 1898',k:'snel',at:'Ba',q:[25,40],min:132,solo:1,p:'Recht naar beneden de mijn in.',t:'De hoogste lengte-eis van de dag.'},
+mm:{n:'Max & Moritz',k:'samen',at:'M',min:90,met:130,solo:1,p:'Twee achtbanen voor het hele gezin.',t:'Onder 1,30 m rijdt iemand van 16 jaar of ouder mee.'},
+ba:{n:'Baron 1898',k:'snel',at:'Ba',min:132,solo:1,p:'Recht naar beneden de mijn in.',t:'De hoogste lengte-eis van de dag.'},
 wa:{n:'Pauze bij de mijn',at:'Ba',p:'Zwaai de anderen uit en kijk hoe ze vallen.',t:'Goed moment voor drinken en een plaspauze.'},
-jo:{n:'Joris en de Draak',k:'samen',at:'J',q:[25,40],min:110,met:120,p:'Houten achtbaan, water tegen vuur.',t:'Tussen 1,10 en 1,20 m kan het alleen op de middelste plekken, met begeleiding.'},
-py:{n:'Python',k:'snel',at:'Py',q:[15,25],min:120,solo:1,p:'Twee loopings en een kurkentrekker.',t:'Met babyswitch: ouders kunnen elkaar afwisselen. Vraag het bij de ingang.'},
+jo:{n:'Joris en de Draak',k:'samen',at:'J',min:110,met:120,p:'Houten achtbaan, water tegen vuur.',t:'Tussen 1,10 en 1,20 m kan het alleen op de middelste plekken, met begeleiding.'},
+py:{n:'Python',k:'snel',at:'Py',min:120,solo:1,p:'Twee loopings en een kurkentrekker.',t:'Met babyswitch: ouders kunnen elkaar afwisselen. Vraag het bij de ingang.'},
 hm:{n:'Halve Maen',at:'Hm',met:120,p:'Schommelschip aan hetzelfde plein.',t:'Onder 1,20 m met iemand van 16 jaar of ouder. Bronnen verschillen hierover, dus kijk op het bord. Wachten op het plein kan ook.'},
-sy:{n:'Symbolica',k:'samen',at:'S',q:[30,40],solo:1,p:'Met Pardoes door het paleis.',t:'Geen minimale lengte bekend.'},
-pg:{n:'Pagode',k:'opt',at:'Pg',q:[20,25],met:100,p:'Het hele park van bovenaf.',t:'Ligt op de route van Vogel Rok naar Fata Morgana. Gaat bij harde wind vaak niet.'},
-ca:{n:'Carnaval Festival',k:'samen',at:'C',q:[15,20],met:100,p:'Rustig rondje om de wereld.',t:'Het liedje krijg je er gratis bij.'},
-vr:{n:'Vogel Rok',k:'snel',at:'V',q:[15,25],min:120,p:'Achtbaan in het pikkedonker.',t:'Ligt naast Carnaval Festival.'},
+sy:{n:'Symbolica',k:'samen',at:'S',solo:1,p:'Met Pardoes door het paleis.',t:'Geen minimale lengte bekend.'},
+pg:{n:'Pagode',k:'opt',at:'Pg',met:100,p:'Het hele park van bovenaf.',t:'Ligt op de route van Vogel Rok naar Fata Morgana. Gaat bij harde wind vaak niet.'},
+ca:{n:'Carnaval Festival',k:'samen',at:'C',met:100,p:'Rustig rondje om de wereld.',t:'Het liedje krijg je er gratis bij.'},
+vr:{n:'Vogel Rok',k:'snel',at:'V',min:120,p:'Achtbaan in het pikkedonker.',t:'Ligt naast Carnaval Festival.'},
 si:{n:'Sirocco',at:'Si',met:100,p:'Draaiende bootjes, recht tegenover.',t:'Bij mooi weer is er ook waterspeelplaats Archipel.'},
-vv:{n:'Villa Volta',k:'eng',at:'VV',q:[20,30],met:100,p:'Het huis lijkt over de kop te gaan.',t:'Geen minimale lengte. Onder 1,00 m met begeleiding.'},
+vv:{n:'Villa Volta',k:'eng',at:'VV',met:100,p:'Het huis lijkt over de kop te gaan.',t:'Geen minimale lengte. Onder 1,00 m met begeleiding.'},
 rr:{n:'Ravenring',at:'Rr',min:90,met:120,opt:1,p:'Zweven op ravenvleugels, naast Villa Volta.',t:'Nieuw sinds december 2026. Onder 1,20 m met een volwassene.'},
-dr:{n:'Droomvlucht',k:'samen',at:'Dr',q:[25,40],met:100,p:'Zwevend langs elfen en trollen.',t:'Dicht voor groot onderhoud van 4 januari tot en met 25 maart 2027.'},
-sp:{n:'Sprookjesbos',k:'samen',at:'sl',out:'s2',q:[45,45],p:'Wandelen langs de sprookjes, iedereen in eigen tempo.',t:'Ga naar binnen bij Langnek, schuin tegenover Symbolica. Bij Droomvlucht kom je er weer uit.'},
-fm:{n:'Fata Morgana',k:'samen',at:'F',q:[15,20],met:120,p:'Varen door duizend-en-één-nacht.',t:'Pinokkio’s ligt aan de overkant van het water.'},
-aq:{n:'Aquanura',k:'opt',at:'t',p:'Watershow van een kwartier, vlak bij Pinokkio’s. ',t:'De mooiste plek is aan het water bij het theater of aan de overkant.'}};
-const ORDER=['dm','mm','ba','jo','py','sy','sp','dr','vv','ca','vr','pg','fm'], PAIR={dm:'fb',ba:'wa',py:'hm',vr:'si',vv:'rr'};
-const LUNCH={Oo:{n:'Station de Oost',p:'Grote stationshal met meerdere eetbalies onder één dak.',t:'Naast Python. Er zijn broodjes, fruit, snacks, kebab en Turkse pizza, dus iedereen kan iets anders kiezen. '}};
-const LID={'dm':'1f356f6c-2033-48bb-b2d1-761c73441ac1','fb':'8d1d7988-852c-4cab-a71b-d2a4ca3d9501','mm':'40a68fb1-428e-4a79-82ac-58e87182a3d1','ba':'b6b1ed81-620b-4994-a65b-e6a0a123fa0f','jo':'5db59b64-d2cd-4211-a1fa-b4369b6e110a','py':'c0137454-0e1f-451e-85bd-aef4f443c51e','hm':'2ce42f6a-0f0c-471b-9706-3a9c6007bda0','sy':'de36a8e7-8c57-459e-8786-4e63e24427d1','pg':'27551b3f-7188-4bd6-b6b9-6bdd6b0f6ddd','ca':'96f50f4d-0452-4d25-8763-c34d2da4353e','vr':'1fdcb9bd-7ce3-4b23-a89c-b6d5f338cae9','si':'fadc81f8-28ab-4bdc-b12b-38b1bd728bd7','vv':'454f83b8-b767-44a9-a911-e650901e4520','rr':'d8045434-6a4a-4e28-8af3-caed8bb9abde','dr':'bd02be82-ce77-4c38-8c8d-567df7810648','fm':'5e55ad4a-d288-451f-9185-a301bc3d2757'},
+dr:{n:'Droomvlucht',k:'samen',at:'Dr',met:100,p:'Zwevend langs elfen en trollen.',t:'Dicht voor groot onderhoud van 4 januari tot en met 25 maart 2027.'},
+sp:{n:'Sprookjesbos',k:'samen',at:'sl',out:'s2',p:'Wandelen langs de sprookjes, iedereen in eigen tempo.',t:'Ga naar binnen bij Langnek, schuin tegenover Symbolica. Bij Droomvlucht kom je er weer uit.'},
+fm:{n:'Fata Morgana',k:'samen',at:'F',met:120,p:'Varen door duizend-en-één-nacht.',t:'Pinokkio’s ligt aan de overkant van het water.'},
+aq:{n:'Aquanura',k:'opt',at:'t',p:'Watershow van een kwartier, vlak bij Pinokkio’s. ',t:'De mooiste plek is aan het water bij het theater of aan de overkant.'},
+lu:{n:'Station de Oost',k:'eten',at:'Oo',p:'Grote stationshal met meerdere eetbalies onder één dak.',t:'Naast Python. Er zijn broodjes, fruit, snacks, kebab en Turkse pizza, dus iedereen kan iets anders kiezen. Eerder of later trek? Eet dan gewoon ergens anders op het pad.'},
+di:{n:'Pinokkio’s pizza & pasta',k:'eten',at:'P',p:'Tafel om 17:00, in het Efteling Theater naast de ingang.',t:'Reserveer vooraf. De tafel blijft 15 minuten staan. Wat je nog niet gehad hebt, kan daarna nog zolang het park open is. Loopt het uit? Bel +31 416 537 777.'},
+/* vlak bij het pad; u: korte uitleg in de lijst, xy: plek op de plattegrond */
+pi:{n:'Piraña',xy:[1548,892],met:120,u:'Wildwaterbaan, je wordt nat',t:'Vanaf 1,20 m mag je zonder begeleiding.'},
+hg:{n:'Hooghmoed',xy:[1405,664],min:90,met:130,u:'Vrije val voor kleine durfals',t:'Staat naast Baron 1898. Onder 1,30 m gaat iemand van 16 jaar of ouder mee.'},
+vh:{n:'De Vliegende Hollander',xy:[1401,438],min:120,solo:1,u:'Waterachtbaan met spookschip',t:'Begint in het donker en eindigt met een plons.'},
+tu:{n:'De Oude Tufferbaan',xy:[1137,187],u:'Rondje in een oldtimer'},
+ks:{n:'Kinderspoor',xy:[939,244],u:'Zelf trappen in een treintje',t:'Een paar minuten lopen vanaf Station de Oost, langs de vijver.'},
+so:{n:'Stoomtrein vanaf De Oost',xy:[1349,127],u:'Rijdt naar station Marerijk',t:'Je kunt bij het andere station uitstappen, dan sla je wel een stuk van het pad over.'},
+sc:{n:'Stoomcarrousel',xy:[597,898],u:'Antieke draaimolen, overdekt'},
+dio:{n:'Diorama',xy:[670,951],u:'Miniatuurwereld met treintjes'},
+sm:{n:'Stoomtrein vanaf Marerijk',xy:[350,1120],u:'Rijdt naar Station de Oost',t:'Je kunt bij het andere station uitstappen, dan sla je wel een stuk van het pad over.'},
+mo:{n:'Monorail',xy:[195,917],u:'In een slak boven het Volk van Laaf'},
+ve:{n:'Vermolen Carrousel',xy:[368,867],u:'Kleine draaimolen bij het Anton Pieckplein'},
+go:{n:'Gondoletta',xy:[742,557],u:'Rustig varen over de vijver',t:'Ligt naast Pagode.'}};
+/* het pad: alle stops in loopvolgorde, wie er splitst en wat er vlakbij ligt */
+const PAD=['dm','mm','ba','jo','py','lu','sy','sp','dr','vv','ca','vr','pg','fm','di'], PAIR={dm:'fb',ba:'wa',py:'hm',vr:'si',vv:'rr'}, BIJ={mm:['pi'],ba:['hg','vh'],lu:['tu','ks','so'],sy:['sc','dio'],dr:['sm'],vv:['mo','ve'],pg:['go']};
+const LID={'dm':'1f356f6c-2033-48bb-b2d1-761c73441ac1','fb':'8d1d7988-852c-4cab-a71b-d2a4ca3d9501','mm':'40a68fb1-428e-4a79-82ac-58e87182a3d1','ba':'b6b1ed81-620b-4994-a65b-e6a0a123fa0f','jo':'5db59b64-d2cd-4211-a1fa-b4369b6e110a','py':'c0137454-0e1f-451e-85bd-aef4f443c51e','hm':'2ce42f6a-0f0c-471b-9706-3a9c6007bda0','sy':'de36a8e7-8c57-459e-8786-4e63e24427d1','pg':'27551b3f-7188-4bd6-b6b9-6bdd6b0f6ddd','ca':'96f50f4d-0452-4d25-8763-c34d2da4353e','vr':'1fdcb9bd-7ce3-4b23-a89c-b6d5f338cae9','si':'fadc81f8-28ab-4bdc-b12b-38b1bd728bd7','vv':'454f83b8-b767-44a9-a911-e650901e4520','rr':'d8045434-6a4a-4e28-8af3-caed8bb9abde','dr':'bd02be82-ce77-4c38-8c8d-567df7810648','fm':'5e55ad4a-d288-451f-9185-a301bc3d2757',
+pi:'a59b1021-ae84-4a11-a93f-545553f5e568',hg:'267b47eb-4e3e-4568-b3aa-f0711d6acd45',vh:'4b4a127f-764c-4106-a705-d3c47fb8b361',tu:'a24936b1-9400-41b3-9727-12c958a37628',ks:'8e230820-46cc-46f0-bf00-c0487a557fc3',so:'00425f47-172b-4666-9012-a3332ba1d53d',sc:'3bfb8272-22e5-40e6-93a0-64f4c9d7fdc6',dio:'06ff67dc-5e4e-4538-b8f2-f04f5c14e189',sm:'541e90a0-5b37-46e0-884c-7aa2adf76cb1',mo:'0831420c-7f5f-4256-ae84-d14d086ec702',ve:'76512088-61ff-4c0f-a33f-0dc74c699b1a',go:'b4eedd7d-d8c4-4943-8e2c-e42d2dbffd39'},
 AQ='47784759-d88d-439f-9f14-6bf0206aa722',PIN='65f91855-49fb-41a7-9726-9de9cd4e7a13',OOST=/^Station de Oost/,
 API='https://api.themeparks.wiki/v1/entity/30713cf6-69a9-47c9-a505-52bb965f01be/';
-/* instappen en rit samen, in minuten; de wachtrij komt daar live bij */
-const RIDE={dm:10,fb:17,mm:6,ba:8,jo:6,py:6,hm:6,sy:10,pg:12,ca:10,vr:6,si:6,vv:10,rr:6,dr:10,fm:12};
 const SHUT={dr:['2027-01-04','2027-03-25'],ba:['2027-03-31','2027-03-31'],vv:['2027-04-05','2027-04-09'],vr:['2027-04-12','2027-04-16']};
 const TAG={eng:'Eng',snel:'Snel',samen:'Samen',opt:'Als er tijd is',eten:'Eten'};
 const WHO=[['all','Hele groep'],['es','Eng en snel'],['s','Alleen snel'],['e','Alleen eng'],['r','Liever rustig']];
 
 /* bewaarde keuzes op dit toestel */
-/* Vaste dag voor iedereen? Zet hier bijvoorbeeld '#plan-20270213-1000-1800-r' */
+/* Vaste dag voor iedereen? Zet hier bijvoorbeeld '#plan-20270213-1000-1800' */
 const VAST='';
-let st={date:'',open:'10:00',close:'18:00',q:'r',skip:[],dur:{},done:{},vast:{},who:'all',cm:''};
+let st={date:'',open:'10:00',close:'18:00',skip:[],done:{},who:'all',cm:''};
 const KEY='efteling-dag-1';
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
-function readHash(h=location.hash){const m=/^#plan-(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)-(\d\d)(\d\d)-([rd])((?:-[a-z]{2})*)$/.exec(h);if(!m)return;const nd=`${m[1]}-${m[2]}-${m[3]}`;if(nd!==st.date){st.done={};st.dur={};st.vast={}}Object.assign(st,{date:`${m[1]}-${m[2]}-${m[3]}`,open:m[4]+':'+m[5],close:m[6]+':'+m[7],q:m[8],skip:m[9].split('-').filter(x=>ORDER.includes(x))})}
+const wis=()=>{st.done={};st.skip=[]};
+/* de link bevat alleen de dag; vinkjes en overslaan blijven op dit toestel */
+function readHash(h=location.hash){const m=/^#plan-(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)-(\d\d)(\d\d)/.exec(h);if(!m)return;const date=`${m[1]}-${m[2]}-${m[3]}`;if(date!==st.date)wis();Object.assign(st,{date,open:m[4]+':'+m[5],close:m[6]+':'+m[7]})}
 if(!st.date&&VAST)readHash(VAST);
 readHash();
-function save(share){try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}if(share&&st.date){const h='#'+['plan',st.date.replace(/-/g,''),st.open.replace(':',''),st.close.replace(':',''),st.q,...st.skip].join('-');if(location.hash!==h)location.hash=h}}
+function save(share){try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}if(share&&st.date){const h='#'+['plan',st.date.replace(/-/g,''),st.open.replace(':',''),st.close.replace(':','')].join('-');if(location.hash!==h)location.hash=h}}
 
 /* klok */
 const iso=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}, nu=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()}, dag=()=>st.date===iso();
@@ -289,7 +311,7 @@ n.show=(by[AQ]?.showtimes||[]).map(x=>hm(x.startTime)).filter(Boolean).sort();
 n.pin=open([by[PIN]]);n.oost=open(L.filter(e=>OOST.test(e.name)));
 live=n;mis=false;try{localStorage.setItem('efteling-live-1',JSON.stringify(n))}catch{}
 }catch{mis=true}busy=false;
-if(JSON.stringify([live?.w,live?.show,live?.pin,live?.oost])!==old||dag())draw();else rijen()}
+if(JSON.stringify([live?.w,live?.show,live?.pin,live?.oost])!==old)draw();else{rijen();now()}}
 async function agenda30(){try{const S=(await get('schedule')).schedule,d={};for(const x of S)if(x.type==='OPERATING'&&/^\d{4}-\d\d-\d\d$/.test(x.date)&&hm(x.openingTime)&&hm(x.closingTime))d[x.date]=[hm(x.openingTime),hm(x.closingTime)];if(Object.keys(d).length){days=d;try{localStorage.setItem('efteling-dagen-1',JSON.stringify(d))}catch{}draw()}}catch{}}
 const wt=(id,kort)=>{if(!parkOpen())return'';const w=live.w[id];if(!w)return'';const x={CLOSED:'Nu dicht',DOWN:'Nu storing',REFURBISHMENT:'In onderhoud'}[w.s];if(x)return kort?x.replace('Nu ','').replace(/^./,c=>c.toUpperCase()):x;return w.m==null?(kort?'Open':'Nu open'):w.m<1?(kort?'Geen rij':'Nu geen rij'):`${kort?'':'Nu '}${w.m} min${kort?'':' wachten'}`};
 const badge=id=>{const t=wt(id);return t?`<p class="wait ${live.w[id].s==='OPERATING'?'':'x'}">${t}</p>`:''};
@@ -300,176 +322,148 @@ if(i('2027-01-01','2027-01-03'))h=['10:00','20:00'];
 else if(i('2027-01-04','2027-02-05')||i('2027-02-15','2027-02-19'))h=we?['10:00','19:00']:['11:00','18:00'];
 else if(i('2027-02-06','2027-03-26'))h=['10:00',we&&d>='2027-03-01'?'19:00':'18:00'];
 else if(i('2027-03-27','2027-04-11')||i('2027-04-24','2027-05-09'))h=['10:00','19:00'];
-const vol=we||[['02-06','02-14'],['02-20','02-28'],['03-26','03-29'],['04-24','05-09'],['07-03','08-31'],['10-16','10-31'],['12-19','12-31'],['01-01','01-03']].some(([a,b])=>d.slice(5)>=a&&d.slice(5)<=b);
-const a=days[d];return{h:a||h||['10:00','18:00'],known:a?2:h?1:0,q:vol?'d':'r'}}
-const shut=id=>!!(st.date&&SHUT[id]&&st.date>=SHUT[id][0]&&st.date<=SHUT[id][1])||(dag()&&vers()&&live.w[id]?.s==='REFURBISHMENT');
+const a=days[d];return{h:a||h||['10:00','18:00'],known:a?2:h?1:0}}
+const shut=id=>!!(st.date&&SHUT[id]&&st.date>=SHUT[id][0]&&st.date<=SHUT[id][1])||((dag()||!st.date)&&vers()&&live.w[id]?.s==='REFURBISHMENT');
 
-/* zonsondergang in Kaatsheuvel, in minuten; het Sprookjesbos moet een half uur eerder klaar zijn */
+/* zonsondergang in Kaatsheuvel, in minuten; het Sprookjesbos is het leukst bij daglicht */
 function zon(d){const D=new Date((d||'2027-01-01')+'T17:00'),n=Math.round((D-new Date(D.getFullYear(),0,0))/864e5),r=Math.PI/180,B=2*Math.PI*(n-81)/364,z=Math.asin(.39795*Math.cos(2*Math.PI*(n-173)/365.25)),f=51.65*r,h=Math.acos((Math.sin(-.833*r)-Math.sin(f)*Math.sin(z))/(Math.cos(f)*Math.cos(z)))/r;
 return Math.round(720-4*5.05-(9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B))+4*h-D.getTimezoneOffset())}
-const did=i=>!!(st.done[i]||st.done[PAIR[i]]);
-/* duur met de echte rij voor stops die binnen een uur beginnen. Later op de dag telt een lange rij half mee, een korte niet: 's ochtends is het overal nog rustig */
-function liveD(id,s){if(!dag()||!RIDE[id])return 0;const m=nu();if(s<m-5||did(id))return st.vast[id]||0;if(!parkOpen())return 0;
-const q=x=>{const w=live.w[x];return w&&w.s==='OPERATING'&&w.m!=null?w.m+RIDE[x]:0},a=q(id);if(!a)return 0;const d=Math.max(10,Math.ceil(Math.max(a,q(PAIR[id]))/5)*5),z=R[id].q[st.q==='d'?1:0];return s>m+60?Math.max(z,r5((z+d)/2)):d}
-const laatst=()=>dag()?Math.max(0,...Object.entries(st.done).filter(([k])=>k!=='di'&&k!=='aq').map(x=>x[1])):0;
-/* planning maken: past alles vóór 17:00, anders schuiven of weglaten */
-const DIN=T('17:00'), BY=T('16:55');
-function run(ids,opt,slot){let t=T(st.open),pos='E';const out=[],kl=laatst();
-const dur=(id,s)=>st.dur[id]||liveD(id,s)||(id==='sp'&&opt.short?30:R[id].q[st.q==='d'?1:0]);
-const add=(id,o)=>{const w=way(pos,o.at).min,k=Math.max(st.done[id]||0,st.done[PAIR[id]]||0);let s=r5(t+w);const d=o.d||dur(id,s);let e=s+d;if(kl>1&&k===kl){e=kl;s=Math.min(s,e)}out.push({id,...o,d,s,e,w,from:pos});t=e;pos=o.out||o.at};
-const lunch=()=>add('lu',{at:slot.at,d:st.dur.lu||(opt.short?40:45)});
-for(const id of ORDER){if(ids.includes(id))add(id,{at:R[id].at,out:R[id].out});if(slot.a===id)lunch()}
-const ar=r5(t+way(pos,'P').min),lu=out.find(x=>x.id==='lu').s,bos=out.find(x=>x.id==='sp'),licht=!bos||did('sp')||bos.e<=zon(st.date)-30;
-const post=[];t=DIN+75;pos='P';for(const id of opt.after||[]){const r=R[id],w=way(pos,r.at).min,s=r5(t+w),d=st.dur[id]||liveD(id,s)||r.q[st.q==='d'?1:0];post.push({id,at:r.at,s,e:s+d,d,w,from:pos});t=s+d;pos=r.out||r.at}
-return{out,post,ar,slot:slot.a,pos:out.at(-1).out||out.at(-1).at,fit:ar<=BY&&licht,okPost:!post.length||t<=T(st.close),cost:Math.max(0,T('11:55')-lu,lu-T('13:00'))*3+ar+(licht?0:500)}}
-function plan(){
-let ids=ORDER.filter(i=>!st.skip.includes(i)&&!(shut(i)&&i!=='vv'));
-const slots=['mm','ba','jo','py','sy'].map(a=>({a,at:'Oo'}));
-const best=(l,o)=>{const ok=st.done.lu&&st.slot?slots.filter(s=>s.a===st.slot):slots.filter(s=>{const i=ORDER.indexOf(s.a);return!ORDER.slice(i+1).some(did)});return(ok.length?ok:[slots.at(-1)]).map(s=>run(l,o,s)).sort((a,b)=>a.cost-b.cost)[0]};
-let r=best(ids,{}),l=ids;
-/* wat op de dag zelf al voorbij is, laten we staan */
-const weg=new Set(dag()?r.out.filter(x=>x.e<=nu()).map(x=>x.id):[]);
-const no=(l,...x)=>l.filter(i=>!x.includes(i)||did(i)||weg.has(i)), has=i=>ids.includes(i)&&!did(i)&&!weg.has(i);
-/* eerst alles proberen, daarna zo min mogelijk weglaten; gezamenlijke attracties wegen het zwaarst.
-   Baron 1898 valt nooit vanzelf af, en het Sprookjesbos schuift nooit naar de avond */
-const W={py:5,vr:5,ba:9,vv:7,ca:8,fm:8,jo:9,mm:9,sy:9,dr:9,sp:13,dm:14},eerst=dag()?r.out.find(x=>x.id!=='lu'&&!did(x.id)&&!weg.has(x.id))?.id:'',
-/* op de dag zelf: een attractie met een lange rij valt eerder af, en de eerstvolgende stop blijft staan als de rij meevalt */
-extra=i=>Math.max(0,(r.out.find(x=>x.id===i)?.d||0)-R[i].q[st.q==='d'?1:0]),Z=i=>W[i]-extra(i)/8+(i===eerst&&extra(i)<15?20:0),base=no(ids,'pg'),free=base.filter(i=>has(i)&&i!=='ba');
-if(!r.fit){const subs=[];for(let m=0;m<1<<free.length;m++){const x=free.filter((_,i)=>m>>i&1);subs.push([x.reduce((a,i)=>a+Z(i),0),x])}subs.sort((a,b)=>a[0]-b[0]);
-find:for(const[,x]of subs){l=no(base,...x);const f=l.includes('fm')&&has('fm');
-for(const o of[{},{short:1},f&&{after:['fm']},f&&{short:1,after:['fm']}]){if(!o)continue;r=best(no(l,...(o.after||[])),o);if(r.fit&&r.okPost)break find}}}
-r.ids=l;
-r.left=ORDER.filter(i=>!r.ids.includes(i));return r}
+/* stand van zaken op het pad; bij onderhoud van Villa Volta blijft Ravenring gewoon staan */
+const did=i=>!!(st.done[i]||st.done[PAIR[i]]), dicht=i=>shut(i)&&i!=='vv', over=i=>st.skip.includes(i), open=i=>!dicht(i)&&!over(i)&&!did(i);
+const volgende=()=>PAD.find(open), duo=i=>!!PAIR[i]&&!shut(i), nr=i=>PAD.indexOf(i)+1;
+/* waar we nu ongeveer zijn: bij de stop die het laatst is afgevinkt */
+function plek(){let a='E',t=0;for(const i of PAD){const d=Math.max(st.done[i]||0,st.done[PAIR[i]]||0);if(d>t&&!over(i)){t=d;a=R[i].out||R[i].at}}return a}
+const naam=i=>i==='di'?'Pinokkio’s':i==='lu'?'Lunch bij Station de Oost':i==='vv'&&!duo(i)?'Ravenring':!duo(i)?R[i].n:st.who==='all'?`${R[i].n} of ${R[PAIR[i]].n}`:R[goesA(R[i].k)?i:PAIR[i]].n;
 
 /* tekenen */
-const len=r=>r.min?`Vanaf ${(r.min/100).toFixed(2).replace('.',',')} m`:r.met?`Onder ${(r.met/100).toFixed(2).replace('.',',')} m met begeleiding`:'';
+const len=r=>r.min?`Vanaf ${M(r.min)}`:r.met?`Onder ${M(r.met)} met begeleiding`:'';
 function may(r){const c=+st.cm;if(!(c>=60)||!(r.min||r.met))return'';return r.min&&c<r.min?`Nog te klein met ${c} cm`:r.met&&c<r.met?`Mag met ${c} cm, samen met een volwassene`:`Mag met ${c} cm`}
 const pathI='M50 0V100',Y='M50 0V20C50 60 25 45 25 100M50 0V20C50 60 75 45 75 100',A='M25 0C25 55 50 40 50 80V100M75 0C75 55 50 40 50 80V100',X='M25 0C25 32 50 26 50 50 50 74 25 68 25 100M75 0C75 32 50 26 50 50 50 74 75 68 75 100';
 let li=0;
-function link(a,b,txt){const d=a&&b?X:b?Y:a?A:pathI,i=li++,l=d===pathI;return`<div class="link${a||b?' tall':''}"><svg class="pad" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${['a','b','c'].map(c=>`<path class="${c}" d="${d}"/>`).join('')}</svg>${l?`<svg class="deco" style="left:${3+i*7%13}%"><use href="#pad${i%3?2:1}"/></svg><svg class="deco" style="right:${3+i*11%13}%"><use href="#pad${i%3?1:2}"/></svg>`:''}<span>${txt}</span></div>`}
-function card(id,x,cls,tag,time){const r=x.id==='lu'?LUNCH[x.at]:R[id],k=x.k||r.k||'';const m=may(r);return`<article class="card ${cls} ${k==='samen'?'':k} ${st.done[id]?'done':''}" id="s-${id}"><div class="top"><time>${st.done[id]>1&&dag()?`Klaar ${H(st.done[id])}`:time}</time><span class="tag">${tag}</span></div><h3>${r.n}</h3><p>${r.p}</p>${m||len(r)?`<p class="len">${m||len(r)}</p>`:''}${id==='sp'&&st.date?`<p class="len">Bij daglicht, de zon gaat onder om ${H(zon(st.date))}</p>`:''}${x.id==='lu'?eetUur('oost'):badge(id)}<div class="act"><button type="button" data-more="${id}">Meer</button>${id==='wa'?'':`<button type="button" data-done="${id}" aria-pressed="${!!st.done[id]}" aria-label="${R[id]?.n||'Lunch'} gedaan"><i>Gedaan </i>✓</button>`}</div></article>`}
-const eetUur=k=>{const o=dag()&&live?.d===iso()&&live[k];return o?.length?`<p class="len">Vandaag open ${o.map(x=>x[0]).sort()[0]}–${o.map(x=>x[1]).sort().at(-1)}</p>`:''};
+function link(a,b,txt){const d=a&&b?X:b?Y:a?A:pathI,i=li++,l=d===pathI,kort=!txt&&l;return`<div class="link${a||b?' tall':kort?' kort':''}"><svg class="pad" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${['a','b','c'].map(c=>`<path class="${c}" d="${d}"/>`).join('')}</svg>${l&&!kort?`<svg class="deco" style="left:${3+i*7%13}%"><use href="#pad${i%3?2:1}"/></svg><svg class="deco" style="right:${3+i*11%13}%"><use href="#pad${i%3?1:2}"/></svg>`:''}${txt?`<span>${txt}</span>`:''}</div>`}
+function card(id,no,cls,tag){const r=R[id],k=r.k||'',m=may(r)||len(r);
+const extra=id==='lu'?eetUur('oost'):id==='di'?eetUur('pin'):id==='sp'&&st.date?`<p class="len">Ga voor het donker, de zon gaat onder om ${H(zon(st.date))}</p>`:id==='aq'?(()=>{const v=live?.d===iso()&&(dag()||!st.date)?live.show:[];return v.length?`<p class="len">Vandaag om ${v.join(', ')}</p>`:''})():badge(id);
+return`<article class="card ${cls} ${k==='samen'?'':k} ${st.done[id]?'done':''}" id="s-${id}"><div class="top">${no?`<span class="nr">${no}</span>`:'<span></span>'}<span class="tag">${tag}</span></div><h3>${r.n}</h3><p>${r.p}</p>${m?`<p class="len">${m}</p>`:''}${extra}<div class="act"><button type="button" data-more="${id}">Meer</button>${id==='wa'?'':`<button type="button" data-done="${id}" aria-pressed="${!!st.done[id]}" aria-label="${r.n} gedaan"><i>Gedaan </i>✓</button>`}</div></article>`}
+/* wat er vlak bij een stop nog meer is */
+const bij=id=>`<div class="row"><section class="by" aria-label="Ook vlakbij"><p>Ook vlakbij</p>${BIJ[id].map(x=>{const r=R[x],m=may(r)||len(r);return`<button type="button" id="s-${x}" data-more="${x}" class="${st.done[x]?'done':''}"><b>${r.n}</b><i>${r.u}${m?'. '+m:''}</i>${wt(x)?`<span class="wait ${live.w[x].s==='OPERATING'?'':'x'}">${wt(x,1)}</span>`:''}</button>`}).join('')}</section></div>`;
+const eetUur=k=>{const o=(dag()||!st.date)&&live?.d===iso()&&live[k];return o?.length?`<p class="len">Vandaag open ${o.map(x=>x[0]).sort()[0]}–${o.map(x=>x[1]).sort().at(-1)}</p>`:''};
 const goesA=k=>({all:1,es:1,s:k==='snel',e:k==='eng',r:0})[st.who];
-let cur,blocks;
 function draw(){
-const fa=document.activeElement?.dataset,fs=fa?.done?`[data-done="${fa.done}"]`:fa?.more?`[data-more="${fa.more}"]`:'';
-li=0;cur=plan();blocks=[];let h='',prev=false,n=0;
-const push=(x,first)=>{const two=!!PAIR[x.id]&&!shut(x.id),last=blocks.at(-1);
-const nm=x.id==='lu'?'Station de Oost':x.id==='di'?'Pinokkio’s':x.id==='vv'&&!two?'Ravenring':R[x.id].n;
-const txt=(first?'Naar binnen':prev?'Samen naar '+nm:x.id==='di'&&x.slack>9?`${x.slack} min speling`:'')+(first||prev||x.slack>9?', ':'')+x.w+' min lopen';
-h+=link(prev,two,txt);const time=`${H(x.s)}–${H(x.e)}`;x.no=++n;
-if(two){const k=R[x.id].k,a=goesA(k),all=st.who==='all',b=PAIR[x.id];h+=`<div class="row split" data-no="${n}">${card(x.id,x,!all&&!a?'off':'',TAG[k],time)}${card(b,{id:b},(!all&&a?'off':'')+(R[b].opt?' opt':''),b==='wa'?'Wachten':'Rustig',time)}</div>`}
-else if(x.id==='di')h+=`<div class="row"><article class="card solo eten ${st.done.di?'done':''}" id="s-di"><div class="top"><time>${time}</time><span class="tag">Eten</span></div><h3>Pinokkio’s pizza & pasta</h3><p>Tafel om 17:00, in het Efteling Theater naast de ingang.</p>${eetUur('pin')}<div class="act"><button type="button" data-more="di">Meer</button><button type="button" data-done="di" aria-pressed="${!!st.done.di}"><i>Gedaan </i>✓</button></div></article></div>`;
-else if(x.id==='vv')h+=`<div class="row">${card('rr',{id:'rr'},'solo opt','Optioneel',time)}</div>`;
-else h+=`<div class="row">${card(x.id,x.id==='lu'?{...x,k:'eten'}:x,'solo',x.id==='lu'?'Lunch':TAG[R[x.id].k],time)}</div>`;
-prev=two;x.two=two;blocks.push(x)};
-cur.out.forEach((x,i)=>push(x,!i));
-push({id:'di',at:'P',s:DIN,e:DIN+75,w:way(cur.pos,'P').min,from:cur.pos,slack:DIN-cur.ar-5});
-cur.post.forEach(x=>push(x));
-h+=link(false,false,'Afsluiter')+`<div class="row">${card('aq',{id:'aq'},'solo','Als je zin hebt',(()=>{const v=dag()&&live?.d===iso()?live.show.filter(x=>x>='17:00'):[];return v.length?'Vandaag '+v.join(', '):'Rond sluitingstijd'})())}</div>`;
+const fa=document.activeElement,fs=fa?.closest('#route')&&(fa.dataset.done?`[data-done="${fa.dataset.done}"]`:fa.dataset.more?`[data-more="${fa.dataset.more}"]`:'');
+li=0;let h='',prev=false,van='E',eerst=true;
+for(const id of PAD){const no=nr(id);
+if(dicht(id)||over(id)){h+=link(prev,false,'')+`<div class="row"><div class="sla" id="s-${id}"><span class="nr">${no}</span><span><b>${id==='lu'?'Lunch':R[id].n}</b>${dicht(id)?'Dicht voor onderhoud':'Overgeslagen'}</span>${dicht(id)?'':`<button type="button" data-back="${id}">Zet terug</button>`}</div></div>`;prev=false}
+else{const two=duo(id),w=way(van,R[id].at).min+' min lopen';
+h+=link(prev,two,eerst?'Naar binnen, '+w:prev?`Samen naar ${id==='lu'?'de lunch':id==='vv'&&!two?'Ravenring':id==='di'?'Pinokkio’s':R[id].n}, ${w}`:w);
+if(two){const k=R[id].k,a=goesA(k),all=st.who==='all',b=PAIR[id];h+=`<div class="row split">${card(id,no,!all&&!a?'off':'',TAG[k])}${card(b,no,(!all&&a?'off':'')+(R[b].opt?' opt':''),b==='wa'?'Wachten':'Rustig')}</div>`}
+else h+=`<div class="row">${id==='vv'?card('rr',no,'solo opt','Optioneel'):card(id,no,'solo',id==='lu'?'Lunch':TAG[R[id].k])}</div>`;
+prev=two;eerst=false;van=R[id].out||R[id].at}
+if(BIJ[id]){h+=link(prev,false,'')+bij(id);prev=false}}
+h+=link(prev,false,'Afsluiter')+`<div class="row">${card('aq',0,'solo','Als je zin hebt')}</div>`;
 $('route').innerHTML=h;if(fs)document.querySelector('#route '+fs)?.focus({preventScroll:true});
-if(dag()){let ch=0;for(const b of blocks)if(RIDE[b.id]&&b.s>=nu()-5&&b.s<=nu()+60&&parkOpen()&&st.vast[b.id]!==b.d){st.vast[b.id]=b.d;ch=1}if(ch)save()}
-/* buiten de route */
-const L=cur.left.map(i=>[i,shut(i)?'Dicht voor onderhoud op deze dag':st.skip.includes(i)?'Overgeslagen':i==='pg'?'Past er bij deze tijden niet bij':i==='sp'?'Past niet meer bij daglicht':'Past niet vóór 17:00'].map((x,n)=>n&&dag()&&x.startsWith('Past')&&live?.w[i]?.m>=15?x+`. ${wt(i)}`:x));if(shut('vv')&&!L.some(l=>l[0]==='vv'))L.push(['vv','Dicht voor onderhoud op deze dag']);
-$('rest').hidden=!L.length;$('rest').innerHTML='<h2>Niet in de route</h2>'+L.map(([i,w])=>`<div><p><b>${R[i].n}</b><br>${w}</p>${st.skip.includes(i)&&!shut(i)?`<button type="button" data-back="${i}">Zet terug</button>`:''}</div>`).join('')+(L.some(l=>l[1].startsWith('Past niet'))?'<p>Liever deze dan iets anders? Sla een andere attractie over via “Meer”, dan schuift het plan vanzelf op.</p>':'');
 /* dag */
 const dt=st.date&&new Date(st.date+'T12:00');
 $('dayT').textContent=dt?dt.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Nog geen datum';
-$('dayS').textContent=`Open ${st.open} tot ${st.close}, ${st.q==='d'?'drukke dag':'rustige dag'}`;
+$('dayS').textContent=`Park open van ${st.open} tot ${st.close}`;
 $('openDay').textContent=dt?'Aanpassen':'Dag kiezen';
-const w=[];if(!dt)w.push('Kies een datum, dan klopt het plan met openingstijden en onderhoud. Droomvlucht is dicht van 4 januari tot en met 25 maart 2027.');
-const cl=ORDER.filter(shut).map(i=>R[i].n);if(cl.length)w.push(`${cl.join(' en ')} ${cl.length>1?'zijn':'is'} die dag dicht voor onderhoud. De route is aangepast.`);
+const w=[];if(!dt)w.push('Kies een datum, dan kloppen de openingstijden en het onderhoud. Droomvlucht is dicht van 4 januari tot en met 25 maart 2027.');
+const cl=PAD.filter(shut).map(i=>R[i].n);if(cl.length)w.push(`${cl.join(' en ')} ${cl.length>1?'zijn':'is'} die dag dicht voor onderhoud.`);
 const dh=days[st.date],fix=dh&&(dh[0]!==st.open||dh[1]!==st.close);if(fix)w.push(`Volgens de parkkalender is het park open van ${dh[0]} tot ${dh[1]}.`);
-if(dag()){const m=nu();if(parkOpen())for(const b of blocks){if(b.s<m-5||b.s>m+60||did(b.id))continue;for(const k of[b.id,PAIR[b.id]]){const q=live.w[k];if(q&&(q.s==='DOWN'||q.s==='CLOSED'))w.push(`${R[k].n} is nu dicht${q.s==='DOWN'?' door een storing':''}. Sla hem over of kijk zo nog eens.`)}}
-if(live?.d===iso()&&live.pin.length&&!live.pin.some(o=>o[0]<='17:00'&&o[1]>'17:00')&&m<DIN)w.push(`Pinokkio’s is vandaag open van ${live.pin[0].join(' tot ')}, dus niet om 17:00. Bel +31 416 537 777.`);
-if(m<DIN&&!w.length)w.push('Vink af wat klaar is, dan schuift de rest mee met de klok.')}
-if(cur.ar>BY)w.push('Dit is te veel voor 17:00. Sla iets over of maak een stop korter.');
+if(dag()&&live?.d===iso()&&live.pin.length&&!live.pin.some(o=>o[0]<='17:00'&&o[1]>'17:00')&&nu()<T('17:00'))w.push(`Pinokkio’s is vandaag open van ${live.pin[0].join(' tot ')}, dus niet om 17:00. Bel +31 416 537 777.`);
 $('warn').hidden=!w.length;$('warn').textContent=w.join(' ');if(fix)$('warn').insertAdjacentHTML('beforeend','<br><button type="button" data-fix>Neem deze tijden over</button>');
-$('share').hidden=!st.date;
 map();rijen();now();cal()}
 
 function map(){
 const col={eng:'#43194f',snel:'#c81e2c',samen:'#0d4034',opt:'#8a5f1f',eten:'#a83c4a'};
 const nudge={V:[455,335],C:[330,500],VV:[170,1090],Dr:[380,1310],M:[1370,1120],D:[1300,950],Oo:[1320,180],J:[1600,410],F:[1510,1330],sl:[640,1180],P:[1190,1650]};
 const lab={dm:['end',-55,20],mm:['end',-52,20],ba:['end',-55,22],jo:['end',10,110],py:['start',52,8],sy:['end',-55,20],pg:['middle',0,105],ca:['start',52,38],vr:['start',55,10],vv:['start',52,0],dr:['start',50,45],sp:['start',52,20],fm:['middle',10,108],lu:['end',-55,20],di:['start',58,20]};
-let pts=[];const ps=blocks.flatMap(b=>b.id==='sp'?[way(b.from,b.at).p,way('sl','Sb').p,way('Sb','s2').p]:[way(b.from,b.at).p]);
-const line=ps.map(p=>p.map((k,i)=>(i?'L':'M')+N[k]).join('')).join('');
+const ps=[];let van='E';for(const i of PAD){if(dicht(i)||over(i))continue;const r=R[i];ps.push(way(van,r.at).p);if(i==='sp')ps.push(way('sl','Sb').p,way('Sb','s2').p);van=r.out||r.at}
+const line=ps.map(p=>p.map((k,i)=>(i?'L':'M')+N[k]).join('')).join(''),v=!st.date||st.date<=iso()?volgende():'';
 const water='fill="#9fd0de"',wood='fill="#a9cd97"';
 $('map').innerHTML=`<path fill="#d5e6c3" d="M210 190Q800 60 1560 170 1740 230 1710 640T1690 1560Q1640 1690 1250 1735T700 1640 260 1500 105 1130 130 640Q110 260 210 190z"/>
 <path ${water} d="M515 260Q660 215 850 270 1010 250 1040 380 1080 480 1090 590 1230 650 1280 760 1130 740 1020 680 1000 600 930 600 800 560 740 480 640 340 515 330zM1390 780Q1480 640 1520 500 1490 380 1570 380 1600 560 1530 760 1470 850 1400 830zM1190 1370Q1330 1290 1440 1300 1450 1370 1490 1400V1560Q1330 1510 1200 1540z"/>
 <path ${wood} d="M430 1130Q540 1020 760 1040 960 1010 1000 1180 1000 1350 860 1420 640 1500 520 1440 420 1300 430 1130z"/>
 <path d="${line}" fill="none" stroke="#c39a5b" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/><path d="${line}" fill="none" stroke="#fff5dc" stroke-width="19" stroke-linejoin="round" stroke-linecap="round"/>
 <text class="l" x="905" y="1590" text-anchor="end">Ingang</text><circle cx="960" cy="1570" r="26" fill="#fff" stroke="#2a1230" stroke-width="12"/>`+
-blocks.map(b=>{const p=nudge[b.at]||N[b.at],k=b.id==='lu'||b.id==='di'?'eten':R[b.id].k,l=lab[b.id],nm=b.id==='lu'?'Lunch':b.id==='di'?'Pinokkio’s':b.id==='jo'?'Joris':b.id==='ca'?'Carnaval Festival':R[b.id].n;const L=l;return`<a href="#s-${b.id}" data-go="${b.id==='vv'&&!b.two?'rr':b.id}" aria-label="Stop ${b.no}, ${nm}"><text class="l" x="${p[0]+L[1]}" y="${p[1]+L[2]}" text-anchor="${L[0]}">${nm}</text><circle cx="${p[0]}" cy="${p[1]}" r="42" fill="${col[k]}" stroke="#fff" stroke-width="7"/><text class="n" x="${p[0]}" y="${p[1]+16}">${b.no}</text></a>`}).join('')}
+Object.values(BIJ).flat().map(i=>{const[x,y]={go:[800,490],so:[1400,120]}[i]||R[i].xy;return`<a href="#s-${i}" data-go="${i}" aria-label="${R[i].n}"><circle cx="${x}" cy="${y}" r="48" fill="transparent"/><circle cx="${x}" cy="${y}" r="17" fill="${st.done[i]?'#8d9c92':'#8a5f1f'}" stroke="#fff" stroke-width="6"/></a>`}).join('')+
+PAD.map(i=>{const p=nudge[R[i].at]||N[R[i].at],l=lab[i],weg=dicht(i)||over(i),nm=i==='lu'?'Lunch':i==='di'?'Pinokkio’s':i==='jo'?'Joris':i==='vv'&&!duo(i)?'Ravenring':R[i].n;return`<a href="#s-${i}" data-go="${i}" aria-label="Stop ${nr(i)}, ${nm}${weg?', niet op het pad':did(i)?', gedaan':''}"><text class="l" x="${p[0]+l[1]}" y="${p[1]+l[2]}" text-anchor="${l[0]}"${weg||did(i)?' style="fill:#5d6f63"':''}>${nm}</text>${i===v?`<circle cx="${p[0]}" cy="${p[1]}" r="62" fill="#ffd34d"/>`:''}<circle cx="${p[0]}" cy="${p[1]}" r="42" fill="${weg||did(i)?'#7d8d83':col[R[i].k]}" stroke="#fff" stroke-width="7"/><text class="n" x="${p[0]}" y="${p[1]+16}">${did(i)&&!weg?'✓':nr(i)}</text></a>`}).join('')}
 
 /* lijst met rijen */
 function rijen(){const q=$('q'),t=$('liveT'),k=live&&H(new Date(live.at).getHours()*60+new Date(live.at).getMinutes());
 if(!live){t.textContent=mis?'De wachttijden zijn nu niet te bereiken. Heb je bereik? Tik dan op Ververs.':'Wachttijden ophalen…';q.innerHTML='';return}
 if(!vers()){t.textContent=`Geen verbinding. De laatste stand was van ${live.d===iso()?k:'een andere dag'}, die gebruiken we niet meer.`;q.innerHTML='';return}
 if(!parkOpen()){t.textContent='Het park is nu dicht. Zodra het open is, zie je hier alle rijen.';q.innerHTML='';return}
-const L=Object.keys(LID).filter(i=>live.w[i]).map(i=>({i,...live.w[i],v:live.w[i].s==='OPERATING'?live.w[i].m??0:999})).sort((a,b)=>a.v-b.v||R[a.i].n.localeCompare(R[b.i].n)),op=L.filter(x=>x.v<999),mx=Math.max(45,...op.map(x=>x.v)),z=op.at(-1);
+const L=Object.keys(LID).filter(i=>live.w[i]&&(live.w[i].s!=='OPERATING'||live.w[i].m!=null)).map(i=>({i,...live.w[i],v:live.w[i].s==='OPERATING'?live.w[i].m??0:999})).sort((a,b)=>a.v-b.v||R[a.i].n.localeCompare(R[b.i].n)),op=L.filter(x=>x.v<999),mx=Math.max(45,...op.map(x=>x.v)),z=op.at(-1);
 t.textContent=`Stand van ${k}. `+(z&&z.v>0?`De langste rij is ${R[z.i].n} met ${z.v} minuten.`:'Bijna nergens een rij.');
 const col={eng:'#43194f',snel:'#c81e2c',samen:'#0d4034',opt:'#8a5f1f'};
 q.innerHTML=L.map(x=>`<button type="button" data-go="${x.i}"><span>${R[x.i].n}</span><i style="width:${x.v<999?x.v/mx*100:0}%;background:${col[R[x.i].k]||'#8a5f1f'}"></i><b>${wt(x.i,1)}</b></button>`).join('')}
 
-/* nu en straks */
+/* balk onderin: de volgende stop, met doen of overslaan */
 let goal='';
-const name=b=>b.id==='lu'?'Lunch':b.id==='di'?'Pinokkio’s':b.two?(st.who==='all'?`${R[b.id].n} of ${R[PAIR[b.id]].n}`:R[goesA(R[b.id].k)?b.id:PAIR[b.id]].n):R[b.id==='vv'?'rr':b.id].n;
-function now(){const vd=iso(),m=nu(),B=$('nowT'),b=$('nowB');
-document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));let a,c;goal='';
-if(st.date===vd){const f=blocks.find(x=>x.s<=m&&m<x.e&&!did(x.id)),nx=blocks.find(x=>x.s>m&&!did(x.id));if(f)document.querySelectorAll(`.row:has(#s-${f.id}) .card`).forEach(e=>e.classList.add('now'));
-a=f?'Nu: '+name(f):nx?'Onderweg':'Dat was de dag';c=nx?`${H(nx.s)} ${name(nx)}`:'Kom veilig thuis';goal=(f||nx||{}).id||''}
-else if(st.date>vd){const n=Math.round((new Date(st.date+'T12:00')-new Date(vd+'T12:00'))/864e5);a=n===1?'Morgen is het zover':`Nog ${n} dagen`;c=`Verzamelen bij de ingang om ${H(T(st.open)-15)}`}
-else{a=st.date?'Deze dag is geweest':'Datum nog kiezen';c=st.date?'Kies een nieuwe datum':`Plan uitgaand van ${st.open}`}
-B.innerHTML=`<b>${a}</b>${c}`;b.textContent=goal?'Ga erheen':'Kaart'}
+function tip(v){if(!dag())return'';const m=nu(),z=zon(st.date);
+if(open('di')&&v!=='di'&&m>=T('16:15')&&m<T('17:15'))return`Om 17:00 eten, ${way(plek(),'P').min} min lopen`;
+return open('sp')&&v!=='sp'&&m>=z-105&&m<z?`Om ${H(z)} wordt het donker: doe het Sprookjesbos eerst`:''}
+function now(){const vd=iso(),T_=$('nowT'),B=$('nowB'),v=volgende();let a,c;goal='';
+document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));
+if(st.date>vd){const n=Math.round((new Date(st.date+'T12:00')-new Date(vd+'T12:00'))/864e5);a=n===1?'Morgen is het zover':`Nog ${n} dagen`;c=`Het park opent om ${st.open}`}
+else if(st.date&&st.date<vd){a='Deze dag is geweest';c='Kies een nieuwe datum'}
+else if(v){goal=v;const q=v==='vv'&&!duo(v)?'rr':duo(v)&&st.who!=='all'&&!goesA(R[v].k)?PAIR[v]:v,t=wt(q,1);a=naam(v);c=tip(v)||(v==='di'?'Tafel om 17:00, ':'')+`${way(plek(),R[v].at).min} min lopen`+(t&&t!=='Open'?', '+(/^\d/.test(t)?t+' rij':t.toLowerCase()):'');document.querySelectorAll(`.row:has(#s-${q}) .card`).forEach(e=>e.classList.add('now'))}
+else{a='Het pad is klaar';c='Kom veilig thuis'}
+const html=`<b>${a}</b>${c}`;if(T_.innerHTML!==html)T_.innerHTML=html;
+const k=goal?`<button type="button" data-nx="skip">Sla over</button><button type="button" data-nx="done">Gedaan</button>`:'';if(B.dataset.k!==goal){B.dataset.k=goal;B.innerHTML=k}B.hidden=!k}
 
 /* agenda */
-const lines=()=>blocks.map(b=>{const t=H(b.s);if(b.id==='lu')return`${t} Lunch: ${LUNCH[b.at].n}`;if(b.id==='di')return`${t} Eten bij Pinokkio’s pizza & pasta`;if(b.two)return`${t} ${R[b.id].n} (${TAG[R[b.id].k].toLowerCase()}) / rest: ${R[PAIR[b.id]].n}`;return`${t} ${name(b)}`});
-function cal(){const g=$('gcal');if(!st.date){g.removeAttribute('href');g.setAttribute('aria-disabled','true');g.style.opacity=.5;$('calP').textContent='Kies eerst een datum. Daarna zet je de hele planning in je agenda. Kopiëren als tekst kan nu al.';return}
-g.removeAttribute('aria-disabled');g.style.opacity='';$('calP').textContent='Zet de hele planning in één keer in je agenda, of plak hem als bericht in de familie-app.';
-const d=st.date.replace(/-/g,''),e=blocks.at(-1).e;g.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Dagje Efteling',dates:`${d}T${st.open.replace(':','')}00/${d}T${H(e).replace(':','')}00`,ctz:'Europe/Amsterdam',location:'Efteling, Europalaan 1, Kaatsheuvel',details:lines().join('\n')})}
-function icsText(){const d=st.date.replace(/-/g,''),q=s=>s.replace(/([,;\\])/g,'\\$1'),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
-return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dagje Efteling//NL','BEGIN:VTIMEZONE','TZID:Europe/Amsterdam','BEGIN:STANDARD','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','END:STANDARD','BEGIN:DAYLIGHT','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','END:DAYLIGHT','END:VTIMEZONE',...blocks.flatMap((b,i)=>['BEGIN:VEVENT',`UID:${d}-${b.id}@dagje-efteling`,`DTSTAMP:${stamp}`,`DTSTART;TZID=Europe/Amsterdam:${d}T${H(b.s).replace(':','')}00`,`DTEND;TZID=Europe/Amsterdam:${d}T${H(b.e).replace(':','')}00`,`SUMMARY:${q(lines()[i].slice(6))}`,'LOCATION:Efteling\\, Kaatsheuvel','END:VEVENT']),'END:VCALENDAR'].join('\r\n')}
+const lines=()=>PAD.filter(i=>!dicht(i)&&!over(i)).map(i=>`${nr(i)}. `+(i==='di'?'17:00 Pinokkio’s pizza & pasta':i==='lu'?'Lunch bij Station de Oost':i==='vv'&&!duo(i)?'Ravenring':R[i].n+(duo(i)?` (${TAG[R[i].k].toLowerCase()}), rest: ${R[PAIR[i]].n}`:'')));
+function cal(){const g=$('gcal');if(!st.date){g.removeAttribute('href');g.setAttribute('aria-disabled','true');g.style.opacity=.5;$('calP').textContent='Kies eerst een datum. Het pad kopiëren als tekst kan nu al.';return}
+g.removeAttribute('aria-disabled');g.style.opacity='';$('calP').textContent='Zet de dag in je agenda, met het hele pad als notitie en het eten om 17:00. Of plak het pad als bericht in de familie-app.';
+const d=st.date.replace(/-/g,'');g.href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Dagje Efteling',dates:`${d}T${st.open.replace(':','')}00/${d}T${st.close.replace(':','')}00`,ctz:'Europe/Amsterdam',location:'Efteling, Europalaan 1, Kaatsheuvel',details:lines().join('\n')})}
+function icsText(){const d=st.date.replace(/-/g,''),q=s=>s.replace(/([,;\\])/g,'\\$1').replace(/\n/g,'\\n'),stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+/* regels langer dan 75 bytes horen in een .ics gevouwen te zijn */
+const vouw=l=>{let o='',n=0;for(const c of l){const b=new TextEncoder().encode(c).length;if(n+b>73){o+='\r\n ';n=1}o+=c;n+=b}return o};
+const ev=(id,a,b,t,x)=>['BEGIN:VEVENT',`UID:${d}-${id}@dagje-efteling`,`DTSTAMP:${stamp}`,`DTSTART;TZID=Europe/Amsterdam:${d}T${a.replace(':','')}00`,`DTEND;TZID=Europe/Amsterdam:${d}T${b.replace(':','')}00`,'SUMMARY:'+q(t),'LOCATION:Efteling\\, Kaatsheuvel',...(x?['DESCRIPTION:'+q(x)]:[]),'END:VEVENT'];
+return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Dagje Efteling//NL','BEGIN:VTIMEZONE','TZID:Europe/Amsterdam','BEGIN:STANDARD','DTSTART:19701025T030000','RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU','TZOFFSETFROM:+0200','TZOFFSETTO:+0100','END:STANDARD','BEGIN:DAYLIGHT','DTSTART:19700329T020000','RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU','TZOFFSETFROM:+0100','TZOFFSETTO:+0200','END:DAYLIGHT','END:VTIMEZONE',...ev('dag',st.open,st.close,'Dagje Efteling',lines().join('\n')),...ev('eten','17:00','18:15','Eten bij Pinokkio’s pizza & pasta'),'END:VCALENDAR'].map(vouw).join('\r\n')+'\r\n'}
 
 /* details van een stop */
-function more(id){const b=blocks.find(x=>x.id===id),di=id==='di',r=id==='lu'?LUNCH[b.at]:di?{n:'Pinokkio’s pizza & pasta',p:'In het Efteling Theater, naast de ingang van het park.',t:'Reserveer vooraf. De tafel blijft 15 minuten staan, dus wees er om 16:55. Loopt het park uit? Bel +31 416 537 777.'}:R[id],at=b?b.at:r.at,rows=[r.min?`Minimaal ${(r.min/100).toFixed(2).replace('.',',')} m.`:'',r.met?`Onder ${(r.met/100).toFixed(2).replace('.',',')} m met begeleiding.`:'',r.solo?'Heeft een aparte rij voor wie alleen gaat (single rider).':''].filter(Boolean).join(' ');
-$('sheet').innerHTML=`<h2 id="dlgH">${r.n}</h2>${b?`<p><b>${H(b.s)} tot ${H(b.e)}</b></p>`:''}<p>${r.p} ${r.t||''}</p>${rows?`<p><b>${rows}</b></p>`:''}${may(r)?`<p class="warn">${may(r)}</p>`:''}
-${b&&!di?`<div class="step"><span>Duurt</span><button type="button" data-d="-5" data-id="${id}" aria-label="5 minuten korter">−</button><output>${b.d} min</output><button type="button" data-d="5" data-id="${id}" aria-label="5 minuten langer">+</button></div><p class="small">Loopt het uit? Maak de stop langer, dan schuift de rest mee.</p>`:''}
-<div class="btns" style="margin:0"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${geo(at)}&travelmode=walking">Loop erheen</a>${b&&ORDER.includes(id)?`<button type="button" class="btn2" data-skip="${id}">Overslaan</button>`:''}<button type="button" class="btn2" data-x>Sluiten</button></div>`;
+function more(id){const r=R[id],pad=PAD.find(i=>i===id||PAIR[i]===id),los=!pad&&id!=='aq',rows=[r.min?`Minimaal ${M(r.min)}.`:'',r.met?`Onder ${M(r.met)} met begeleiding.`:'',los&&!r.min&&!r.met?'Geen lengte-eis gevonden, kijk op het bord.':'',r.solo?'Heeft een aparte rij voor wie alleen gaat (single rider).':''].filter(Boolean).join(' ');
+$('sheet').innerHTML=`<h2 id="dlgH">${r.n}</h2><p>${r.p||r.u+'.'} ${r.t||''}</p>${rows?`<p><b>${rows}</b></p>`:''}${badge(id)}${may(r)?`<p class="warn">${may(r)}</p>`:''}
+<div class="btns" style="margin:0"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${geo(r.xy||r.at)}&travelmode=walking">Loop erheen</a>${los?`<button type="button" class="btn2" data-los="${id}">${st.done[id]?'Toch niet gedaan':'Gedaan ✓'}</button>`:''}${pad&&pad!=='di'?`<button type="button" class="btn2" data-skip="${pad}">Stop overslaan</button>`:''}<button type="button" class="btn2" data-x>Sluiten</button></div>`;
 if(!$('dlg').open)$('dlg').showModal()}
 
 /* knoppen */
 $('who').innerHTML=WHO.map(([v,t])=>`<label><input type="radio" name="who" id="w-${v}" value="${v}" ${st.who===v?'checked':''}><span>${t}</span></label>`).join('');
 $('who').addEventListener('change',e=>{st.who=e.target.value;save();draw()});
 $('cm').value=st.cm;$('cm').addEventListener('input',e=>{st.cm=e.target.value;save();draw()});
-const go=(id,behavior='auto')=>{const e=$('s-'+id);if(e)e.scrollIntoView({block:'center',behavior})};
+const go=(id,behavior='auto')=>{const e=$('s-'+id)||$('s-'+PAD.find(i=>PAIR[i]===id));if(e)e.scrollIntoView({block:'center',behavior})};
+const zet=i=>{st.done[i]?delete st.done[i]:st.done[i]=Date.now()}, sla=i=>{if(!over(i))st.skip.push(i);delete st.done[i];delete st.done[PAIR[i]]};
 document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
 if(d.more)more(d.more);
-else if(d.done){st.done[d.done]?delete st.done[d.done]:st.done[d.done]=dag()?nu():1;if(d.done==='lu')st.slot=cur.slot;save();draw()}
+else if(d.done){zet(d.done);save();draw()}
+else if(d.los){zet(d.los);save();draw();$('dlg').close()}
+else if(d.nx&&goal){const v=goal;if(d.nx==='skip')sla(v);else if(duo(v)){for(const i of st.who==='all'?[v,PAIR[v]]:[goesA(R[v].k)?v:PAIR[v]])if(i!=='wa')st.done[i]=Date.now();if(!did(v))st.done[v]=Date.now()}else st.done[v==='vv'?'rr':v]=Date.now();save();draw();if(goal){go(goal);$('nowT').focus({preventScroll:true})}}
 else if('fix'in d){[st.open,st.close]=days[st.date];save(1);draw()}
-else if(d.back){st.skip=st.skip.filter(x=>x!==d.back);save(1);draw()}
-else if(d.skip){st.skip.push(d.skip);delete st.done[d.skip];$('dlg').close();save(1);draw()}
-else if(d.d){const b=blocks.find(x=>x.id===d.id);st.dur[d.id]=Math.min(120,Math.max(5,b.d+ +d.d));save();draw();if(blocks.some(x=>x.id===d.id)){more(d.id);$('sheet').querySelector(`[data-d="${d.d}"]`).focus()}else $('dlg').close()}
-else if(d.go){e.preventDefault();$('s-'+d.go)?go(d.go):$('rest').scrollIntoView({block:'center'})}
+else if(d.back){st.skip=st.skip.filter(x=>x!==d.back);save();draw()}
+else if(d.skip){sla(d.skip);$('dlg').close();save();draw()}
+else if(d.go){e.preventDefault();go(d.go)}
 else if('x'in d)$('dlg').close()});
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
-$('qB').onclick=()=>$('rijen').scrollIntoView();
+$('naarQ').onclick=()=>$('rijen').scrollIntoView();$('naarK').onclick=()=>$('kaart').scrollIntoView();
+$('wis').onclick=()=>{wis();save();draw();$('dayDlg').close()};
 $('ref').onclick=()=>{$('liveT').textContent='Wachttijden ophalen…';poll()};
-$('share').onclick=async()=>{save(1);const d={title:'Dagje Efteling',text:`Dagje Efteling op ${$('dayT').textContent}`,url:location.href};if(navigator.share){try{await navigator.share(d)}catch{}return}let ok=true;try{await navigator.clipboard.writeText(d.url)}catch{ok=false}$('share').textContent=ok?'Link gekopieerd':'Kopieer de link uit de adresbalk';setTimeout(()=>$('share').textContent='Deel deze dag met de familie',3000)};
-$('nowB').onclick=()=>goal?go(goal):$('kaart').scrollIntoView();
+$('share').onclick=async()=>{save(1);const d={title:'Dagje Efteling',text:st.date?`Dagje Efteling op ${$('dayT').textContent}`:'Ons pad door de Efteling',url:location.href};if(navigator.share){try{await navigator.share(d)}catch{}return}let ok=true;try{await navigator.clipboard.writeText(d.url)}catch{ok=false}$('share').textContent=ok?'Gekopieerd':'Niet gelukt';setTimeout(()=>$('share').textContent='Delen',3000)};
+$('nowT').onclick=()=>goal?go(goal):$('openDay').click();
 const note=()=>{const v=$('fD').value;$('fN').textContent=!v?'':hours(v).known===2?'Tijden uit de actuele parkkalender.':hours(v).known?'Tijden volgens berichten over begin 2027. Check ze nog op efteling.com.':'Voor deze dag zijn de tijden nog niet bekend. Vul ze in vanaf efteling.com.'};
-$('openDay').onclick=()=>{$('fD').value=st.date;$('fO').value=st.open;$('fC').value=st.close;$('fQ').value=st.q;note();$('dayDlg').showModal()};
-$('fD').addEventListener('change',e=>{if(!e.target.value)return note();const h=hours(e.target.value);$('fO').value=h.h[0];$('fC').value=h.h[1];$('fQ').value=h.q;note()});
+$('openDay').onclick=()=>{$('fD').value=st.date;$('fO').value=st.open;$('fC').value=st.close;note();$('dayDlg').showModal()};
+$('fD').addEventListener('change',e=>{if(!e.target.value)return note();const h=hours(e.target.value);$('fO').value=h.h[0];$('fC').value=h.h[1];note()});
 $('dayX').onclick=()=>$('dayDlg').close();
-$('dayF').addEventListener('submit',e=>{e.preventDefault();if(st.date!==$('fD').value){st.done={};st.dur={};st.vast={}}Object.assign(st,{date:$('fD').value,open:$('fO').value||'10:00',close:$('fC').value||'18:00',q:$('fQ').value});$('dayDlg').close();save(1);draw()});
+$('dayF').addEventListener('submit',e=>{e.preventDefault();if(st.date!==$('fD').value)wis();Object.assign(st,{date:$('fD').value,open:$('fO').value||'10:00',close:$('fC').value||'18:00'});$('dayDlg').close();save(1);draw()});
 $('copy').onclick=async()=>{const s=`Dagje Efteling${st.date?', '+$('dayT').textContent:''}\n\n${lines().join('\n')}`;let ok=true;try{await navigator.clipboard.writeText(s)}catch{const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('copied').textContent=ok?'Gekopieerd. Plak het in de familie-app.':'Kopiëren lukte niet op dit toestel.'};
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#plan-')){readHash();save();draw()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;now();if(!live||Date.now()-live.at>6e4)poll()});
 setInterval(now,30000);setInterval(()=>document.hidden||poll(),120000);addEventListener('online',poll);
 
 let t='';for(let i=0;i<26;i++){const x=i<13?i*34-18:1200-(i-13)*34,s=70+i*37%46,y=(i%2?352:366)-s+30;t+=`<use href="#pad2" x="${x-s*.4}" y="${y}" width="${s*.85}" height="${s}"/>`}$('woud').innerHTML=t;
-draw();if(goal)go(goal,'instant');
-$('ics').onclick=()=>{if(!st.date){$('copied').textContent='Kies eerst een datum.';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([icsText()],{type:'text/calendar'}));a.download='dagje-efteling.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);$('copied').textContent='Open het bestand om alle stops in je agenda te zetten.'};
+draw();if(goal&&dag()&&Object.keys(st.done).length)go(goal,'instant');
+$('ics').onclick=()=>{if(!st.date){$('copied').textContent='Kies eerst een datum.';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([icsText()],{type:'text/calendar'}));a.download='dagje-efteling.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);$('copied').textContent='Open het bestand om de dag in je agenda te zetten.'};
 poll();agenda30();
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
